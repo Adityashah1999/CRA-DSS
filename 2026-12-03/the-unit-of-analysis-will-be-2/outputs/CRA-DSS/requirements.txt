@@ -1,5 +1,3 @@
-# Full prototype stack. Use requirements-phase3.txt for Phase 3.
+# Full research and dashboard stack.
 -r requirements-phase3.txt
-
-# Reserved for the decision-support interface.
-streamlit==1.51.0
+-r requirements-dashboard.txt

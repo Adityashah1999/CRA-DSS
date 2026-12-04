@@ -1,0 +1,4 @@
+# Display the verified research artifacts without fitting an estimator.
+-r requirements-baseline.txt
+streamlit==1.51.0
+altair==5.5.0

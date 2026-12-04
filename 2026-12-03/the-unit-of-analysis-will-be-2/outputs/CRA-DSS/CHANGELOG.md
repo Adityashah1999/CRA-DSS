@@ -2,6 +2,17 @@
 
 Record research design and implementation changes that could affect the dissertation. For each entry, include the decision, rationale, affected dissertation section and any prior outputs that need to be regenerated.
 
+## Phase 4 · 2026-12-04
+
+| Decision | Rationale and dissertation impact |
+| --- | --- |
+| Lead the Streamlit country view with full-feature Random Forest, and label all TreeSHAP contributions and local probabilities as XGBoost. | The Implementation and Results chapters should distinguish the selected validation learner from the explained fit. The original Phase 1–3 scores and figures provide the reference. |
+| Verify the frozen panel, predictions, and SHAP values against the published manifests, hashes, ordered keys, and reconstruction checks. | The replication appendix should record the run paths and package versions. The interface reads saved validation outputs and shows missing predictions as unavailable. |
+| Use descriptive bands of below 20%, 20% to below 50%, and 50% or above. Map countries through the dated World Bank codes and public-domain Natural Earth geometry. | The Methods chapter should describe the bands as display choices and report geographic coverage separately from model eligibility. |
+| Gate cited prevention discussion prompts on a session acknowledgment of human review. | The Decision Support section should explain how independent local evidence and human judgement inform any interpretation or action. Predictive contributions do not establish intervention effects. |
+
+The dashboard uses fixed-vintage data on target years 2014–2018. Source releases postdate the forecast origins. The verified panel contains 980 eligible validation rows, with 854 predictions and 854 local XGBoost explanations. The map renders 844 scored country-years across the five years. All 47 unit tests passed and the browser checks confirmed model attribution, the unavailable state and the human-review acknowledgment. [Dashboard protocol and verification](docs/phase4.md) · [Dissertation screenshots](docs/phase4.md#dissertation-screenshots)
+
 ## 0.4.0 · 2026-12-04
 
 | Decision | Rationale and dissertation impact |

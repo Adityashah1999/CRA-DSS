@@ -25,7 +25,7 @@ The [Phase 3 reference run](phase3.md#reference-run) compares XGBoost with the P
 
 ## Phase 4 · Build the Streamlit interface
 
-Read versioned evaluation or prediction artifacts from Streamlit. Show the country, forecast origin, target year, data vintage, probability and associated explanation where available. Include a clear unavailable state for incomplete inputs. A forecast display depends on a verified point-in-time data pipeline. Retrospective views use their recorded evaluation run.
+The [Phase 4 dashboard](phase4.md) uses the recorded Phase 3 validation run. It shows Random Forest probabilities and a geographic view, displays the XGBoost SHAP results in their own tab, and provides cited prompts for human review. The dissertation can use the verified screenshots to describe the fixed-vintage interface. A real-time forecast display depends on a verified point-in-time data pipeline.
 
 ## Dissertation record
 

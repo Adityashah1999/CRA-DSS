@@ -17,3 +17,4 @@ version = {attr = "cra_dss.__version__"}
 
 [tool.setuptools.package-data]
 "cra_dss.data" = ["phase2_crosswalk.csv"]
+"cra_dss.dashboard" = ["world-map.json"]

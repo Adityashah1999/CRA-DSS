@@ -2,7 +2,7 @@
 
 Conflict Risk Assessment and Decision Support System is an MSc Data Science research prototype. The initial objective is to estimate the probability of state-based armed conflict in the next calendar year for each eligible country-year.
 
-Phase 1 constructs the pinned UCDP panel and fits the Logistic Regression baseline. Phase 2 adds World Bank and V-Dem indicators and a Random Forest comparison. Phase 3 compares XGBoost on the same matched observations and reports calibration and SHAP explanations.
+Phase 1 constructs the pinned UCDP panel and fits the Logistic Regression baseline. Phase 2 adds World Bank and V-Dem indicators and a Random Forest comparison. Phase 3 compares XGBoost on the same matched observations and reports calibration and SHAP explanations. Phase 4 presents the verified retrospective results in Streamlit.
 
 ## Research documents
 
@@ -10,6 +10,7 @@ Phase 1 constructs the pinned UCDP panel and fits the Logistic Regression baseli
 - [Logistic Regression baseline protocol](docs/baseline.md) defines the population, target, feature, split and evaluation.
 - [Phase 2 protocol and results](docs/phase2.md) documents the World Bank and V-Dem joins, chronological validation and publication audit.
 - [Phase 3 protocol and results](docs/phase3.md) documents training-only tuning, matched model comparisons, calibration and SHAP.
+- [Phase 4 dashboard](docs/phase4.md) documents the country views, model attribution, risk bands and human review.
 - [Development plan](docs/development-plan.md) gives the work sequence and acceptance criteria.
 - [Changelog](CHANGELOG.md) records design decisions that affect the dissertation.
 
@@ -28,10 +29,11 @@ CRA-DSS/
     models/             Estimator fitting and prediction
     evaluation/         Temporal splitting, metrics and scientific figures
     explainability/     XGBoost SHAP explanations
-    dashboard/          Later Streamlit interface
+    dashboard/          Retrospective Streamlit interface
   tests/                Standard-library unit tests
   requirements-baseline.txt
   requirements-phase3.txt
+  requirements-dashboard.txt
   requirements.txt
   pyproject.toml
 ~~~
@@ -116,3 +118,17 @@ All three learners used 3,418 matched training rows (573 positives, target years
 | Historical persistence | 0.7110 | 0.0691 | 0.0691 |
 
 The full-feature XGBoost averaged 0.1706 predicted probability against 0.1967 observed prevalence. Historical conflict activity had the largest mean absolute SHAP contribution. The scores and explanations describe a fixed-vintage retrospective experiment using revised data, with 126 of 980 eligible validation rows excluded for missing external predictors. All 40 unit tests passed. [Seven feature-set comparisons and figures](docs/phase3.md#reference-run) · [Machine-readable metrics](docs/phase3-reference/metrics.json)
+
+## Run Phase 4
+
+From the project directory, install the dashboard dependencies and the project into a Python 3.12 environment. Supply the completed Phase 2 and Phase 3 directories from the commands above. The dashboard verifies the local panel and country-year exports against the published reference.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dashboard.txt
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m streamlit run src/cra_dss/dashboard/app.py --server.address 127.0.0.1 -- --phase2-run artifacts/phase2-for-phase3 --phase3-run artifacts/phase3-validation
+~~~
+
+Launch without the two run arguments to browse the published validation comparison, global XGBoost SHAP summary and two local examples. For country selection, the probability map and country trends, use the pinned runs or replay them in the Phase 3 reference environment. Keep that replay environment separate if its resolved dependencies conflict with Streamlit. Use `requirements.txt` for the full unit suite.
+
+The country overview uses full-feature Random Forest probabilities. The XGBoost SHAP tab shows XGBoost's own probability and contributions. The dashboard labels the data vintage, flags unavailable country-year estimates, and offers cited discussion prompts after a human-review acknowledgment. [Dashboard methods and screenshots](docs/phase4.md)
