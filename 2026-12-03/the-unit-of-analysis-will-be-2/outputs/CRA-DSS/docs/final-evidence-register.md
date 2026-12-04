@@ -6,8 +6,10 @@
 | --- | --- |
 | Executable Phase 1–4 project verified in the clean checkout | [Published Phase 4 revision `347ca5b95274adc62597ba89d0b9d770474d98b1`](https://github.com/Adityashah1999/Codex/commit/347ca5b95274adc62597ba89d0b9d770474d98b1) |
 | Frozen Phase 3 evaluation code and reference outputs | [Phase 3 revision `a5e23785ea8feeea0a512984b4c539f8b0ed5efa`](https://github.com/Adityashah1999/Codex/commit/a5e23785ea8feeea0a512984b4c539f8b0ed5efa) |
-| Phase 5 analysis source | Recorded in the evidence register revision. |
+| Phase 5 analysis source | [Research code revision `ecf9d22a8f718733b5149d136072d62fd2e24ded`](https://github.com/Adityashah1999/Codex/commit/ecf9d22a8f718733b5149d136072d62fd2e24ded) |
 | Reproduction and test evidence | [Clean-checkout record](phase5-reference/clean-checkout.json) · [Phase 5 protocol and verification](phase5.md) |
+
+The clean checkout reproduced the uncertainty JSON and all three GDELT audit outputs byte for byte.
 
 ## Datasets and timing
 
