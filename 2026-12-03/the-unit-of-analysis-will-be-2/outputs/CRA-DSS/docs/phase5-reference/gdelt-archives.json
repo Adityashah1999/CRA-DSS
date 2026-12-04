@@ -1,0 +1,358 @@
+{
+  "checksums_index_sha256": "1ae56a0774760164b550b815133bb48d91edff4352ef4d9140196dc4c0c6d3a2",
+  "files": [
+    {
+      "bytes": 9123432,
+      "day": "20131101",
+      "file": "20131101.export.CSV.zip",
+      "publisher_last_modified": "Sat, 15 Feb 2014 03:21:16 GMT",
+      "publisher_md5": "de15bd1468fab1a5fa49c138852c1a41",
+      "sha256": "9c442353b7dc7c380091b886f9713e1f53867983e05cbffc7d67d7c496c6c8eb",
+      "url": "https://data.gdeltproject.org/events/20131101.export.CSV.zip",
+      "zip_member": "20131101.export.CSV"
+    },
+    {
+      "bytes": 6388001,
+      "day": "20131102",
+      "file": "20131102.export.CSV.zip",
+      "publisher_last_modified": "Sat, 15 Feb 2014 03:21:17 GMT",
+      "publisher_md5": "07ae57287bb0a86389daf5890d57e6b4",
+      "sha256": "d9ab11936cf726aec026aeddb466d8c13e1d3ca94bc918182eaf33f40aff04e8",
+      "url": "https://data.gdeltproject.org/events/20131102.export.CSV.zip",
+      "zip_member": "20131102.export.CSV"
+    },
+    {
+      "bytes": 5945320,
+      "day": "20131103",
+      "file": "20131103.export.CSV.zip",
+      "publisher_last_modified": "Sat, 15 Feb 2014 03:21:18 GMT",
+      "publisher_md5": "8eb74e1457cc256db5638689a2232583",
+      "sha256": "dd6ca768ffd886e4c9ae5ec2c85d6c7c1e27d55d2da317c567a0f6e8b4725f27",
+      "url": "https://data.gdeltproject.org/events/20131103.export.CSV.zip",
+      "zip_member": "20131103.export.CSV"
+    },
+    {
+      "bytes": 7001413,
+      "day": "20131104",
+      "file": "20131104.export.CSV.zip",
+      "publisher_last_modified": "Sat, 15 Feb 2014 03:21:19 GMT",
+      "publisher_md5": "12d4f93a81ec480b388b5d1f44259fbe",
+      "sha256": "a304df7538b113f1368bd5162c3528c3c200b0b75017a53cf9c1261db17eecea",
+      "url": "https://data.gdeltproject.org/events/20131104.export.CSV.zip",
+      "zip_member": "20131104.export.CSV"
+    },
+    {
+      "bytes": 10563579,
+      "day": "20131105",
+      "file": "20131105.export.CSV.zip",
+      "publisher_last_modified": "Sat, 15 Feb 2014 03:21:19 GMT",
+      "publisher_md5": "e478886022a048ea7d11e1f5e30dfba2",
+      "sha256": "539d966df7cc91f0a01560401dd3ac43052c3ec4935448ddc94ae3c6fd9093af",
+      "url": "https://data.gdeltproject.org/events/20131105.export.CSV.zip",
+      "zip_member": "20131105.export.CSV"
+    },
+    {
+      "bytes": 10321701,
+      "day": "20131106",
+      "file": "20131106.export.CSV.zip",
+      "publisher_last_modified": "Sat, 15 Feb 2014 03:21:20 GMT",
+      "publisher_md5": "dd6f30ab9ab5f0b693e59b68d23601f3",
+      "sha256": "aaad6f60d82a13b0e8d7ae8499a238c09f21181a25d3c96aeb95a7f64c734e03",
+      "url": "https://data.gdeltproject.org/events/20131106.export.CSV.zip",
+      "zip_member": "20131106.export.CSV"
+    },
+    {
+      "bytes": 10640189,
+      "day": "20131107",
+      "file": "20131107.export.CSV.zip",
+      "publisher_last_modified": "Sat, 15 Feb 2014 03:21:20 GMT",
+      "publisher_md5": "85188fdf70d7097e923af11c2578630b",
+      "sha256": "6d9823fe71492305171710c2b7fcc443fc7b24b09629d4f56b378b877458f25c",
+      "url": "https://data.gdeltproject.org/events/20131107.export.CSV.zip",
+      "zip_member": "20131107.export.CSV"
+    },
+    {
+      "bytes": 7343107,
+      "day": "20141101",
+      "file": "20141101.export.CSV.zip",
+      "publisher_last_modified": "Sun, 02 Nov 2014 08:00:02 GMT",
+      "publisher_md5": "d9c4d9e248d20cec3e955f72b10a04a0",
+      "sha256": "269923ed452744286fa4c5ff83c8f250fd893c1c95a39bcd9f50afe63a275bad",
+      "url": "https://data.gdeltproject.org/events/20141101.export.CSV.zip",
+      "zip_member": "20141101.export.CSV"
+    },
+    {
+      "bytes": 7489794,
+      "day": "20141102",
+      "file": "20141102.export.CSV.zip",
+      "publisher_last_modified": "Mon, 03 Nov 2014 08:54:59 GMT",
+      "publisher_md5": "4d4f5398f07ff24ac2f4f5d58f7f193f",
+      "sha256": "91d8d5613f161cdd80845c8b3d1adabc59a875dc22f68b2c9d8d05e0edc53c1f",
+      "url": "https://data.gdeltproject.org/events/20141102.export.CSV.zip",
+      "zip_member": "20141102.export.CSV"
+    },
+    {
+      "bytes": 11338941,
+      "day": "20141103",
+      "file": "20141103.export.CSV.zip",
+      "publisher_last_modified": "Tue, 04 Nov 2014 09:46:52 GMT",
+      "publisher_md5": "e898fa2d7a3f7c34d94f09e72cfdf33d",
+      "sha256": "1474d43fbdc4ad8c22ac6ebe226624388db413456eb6414c5eb639ad395c1206",
+      "url": "https://data.gdeltproject.org/events/20141103.export.CSV.zip",
+      "zip_member": "20141103.export.CSV"
+    },
+    {
+      "bytes": 11836244,
+      "day": "20141104",
+      "file": "20141104.export.CSV.zip",
+      "publisher_last_modified": "Wed, 05 Nov 2014 09:28:49 GMT",
+      "publisher_md5": "b7075f64798b751929f8571bd22d1ceb",
+      "sha256": "098cd1f0fd9662b3cac3f5268d88b7dc377d5dd26a121b880bf3c8db52756549",
+      "url": "https://data.gdeltproject.org/events/20141104.export.CSV.zip",
+      "zip_member": "20141104.export.CSV"
+    },
+    {
+      "bytes": 13276605,
+      "day": "20141105",
+      "file": "20141105.export.CSV.zip",
+      "publisher_last_modified": "Thu, 06 Nov 2014 09:37:22 GMT",
+      "publisher_md5": "148be704b5792fdb53203d913b1a16c9",
+      "sha256": "01d2845cf5435c7913d6442713dba081030168643f9739e3ef5a7f64266ce6dc",
+      "url": "https://data.gdeltproject.org/events/20141105.export.CSV.zip",
+      "zip_member": "20141105.export.CSV"
+    },
+    {
+      "bytes": 12672557,
+      "day": "20141106",
+      "file": "20141106.export.CSV.zip",
+      "publisher_last_modified": "Fri, 07 Nov 2014 09:26:09 GMT",
+      "publisher_md5": "8aa4e8d00d913e4c768d55e31dec487b",
+      "sha256": "122d305e0c427e428beb243604b328ed1d86046e198abae3a6e51b0088d11ad1",
+      "url": "https://data.gdeltproject.org/events/20141106.export.CSV.zip",
+      "zip_member": "20141106.export.CSV"
+    },
+    {
+      "bytes": 11522222,
+      "day": "20141107",
+      "file": "20141107.export.CSV.zip",
+      "publisher_last_modified": "Sat, 08 Nov 2014 09:21:05 GMT",
+      "publisher_md5": "36c78e28d8f11e770f68185d8769a189",
+      "sha256": "ed5faa834a06338220921326bc9b305771076084733204a16677633c49486c3e",
+      "url": "https://data.gdeltproject.org/events/20141107.export.CSV.zip",
+      "zip_member": "20141107.export.CSV"
+    },
+    {
+      "bytes": 7749434,
+      "day": "20151101",
+      "file": "20151101.export.CSV.zip",
+      "publisher_last_modified": "Mon, 02 Nov 2015 07:00:14 GMT",
+      "publisher_md5": "0b9c04c75cc8e56ef6f149505e88de79",
+      "sha256": "adee150a310bdffc369fc9f403a7a17a359033194073cb128dc9eb5001eb7d61",
+      "url": "https://data.gdeltproject.org/events/20151101.export.CSV.zip",
+      "zip_member": "20151101.export.CSV"
+    },
+    {
+      "bytes": 13348374,
+      "day": "20151102",
+      "file": "20151102.export.CSV.zip",
+      "publisher_last_modified": "Tue, 03 Nov 2015 07:00:21 GMT",
+      "publisher_md5": "d380362e0a028bcb09f7e4220e06c314",
+      "sha256": "ee72649179434660bb72f57337d90a7ada8b19ece3c192d5c9bbdaeff6857a1a",
+      "url": "https://data.gdeltproject.org/events/20151102.export.CSV.zip",
+      "zip_member": "20151102.export.CSV"
+    },
+    {
+      "bytes": 14658569,
+      "day": "20151103",
+      "file": "20151103.export.CSV.zip",
+      "publisher_last_modified": "Wed, 04 Nov 2015 07:00:22 GMT",
+      "publisher_md5": "d2bfc8acdb95b8aa5cdb5acb5056d22e",
+      "sha256": "14d5ca8c2977c1f2018007620dbe9bc851ab9937510be7aeb8a814cff8eab655",
+      "url": "https://data.gdeltproject.org/events/20151103.export.CSV.zip",
+      "zip_member": "20151103.export.CSV"
+    },
+    {
+      "bytes": 16189735,
+      "day": "20151104",
+      "file": "20151104.export.CSV.zip",
+      "publisher_last_modified": "Thu, 05 Nov 2015 07:00:24 GMT",
+      "publisher_md5": "334a676b3b97f5a0ccfb3017aa4b1a77",
+      "sha256": "69217f5d7041402818dce23484f44334f92ef55d085b6ea30d9bd51e44481b0b",
+      "url": "https://data.gdeltproject.org/events/20151104.export.CSV.zip",
+      "zip_member": "20151104.export.CSV"
+    },
+    {
+      "bytes": 15961939,
+      "day": "20151105",
+      "file": "20151105.export.CSV.zip",
+      "publisher_last_modified": "Fri, 06 Nov 2015 07:00:26 GMT",
+      "publisher_md5": "ebb0a32b1b6a4a72ef016001fe187f1c",
+      "sha256": "266255625a80bec5a1d12db15cf91902e33d4c34ce681dc6ba34bd7ae747ddfd",
+      "url": "https://data.gdeltproject.org/events/20151105.export.CSV.zip",
+      "zip_member": "20151105.export.CSV"
+    },
+    {
+      "bytes": 15041376,
+      "day": "20151106",
+      "file": "20151106.export.CSV.zip",
+      "publisher_last_modified": "Sat, 07 Nov 2015 07:00:24 GMT",
+      "publisher_md5": "5926315e3804e5f4a7f279178ad11740",
+      "sha256": "b9b1e0500a9557e8954b944de1472af2963d32d86b58b5fac4b081703d4dc302",
+      "url": "https://data.gdeltproject.org/events/20151106.export.CSV.zip",
+      "zip_member": "20151106.export.CSV"
+    },
+    {
+      "bytes": 8896297,
+      "day": "20151107",
+      "file": "20151107.export.CSV.zip",
+      "publisher_last_modified": "Sun, 08 Nov 2015 07:00:15 GMT",
+      "publisher_md5": "0d4172c9569c41b0091e12fa841fc7df",
+      "sha256": "0ff7db095b3359af890d8fe870f2db459c76a6599d7923e8a09d482447745f1c",
+      "url": "https://data.gdeltproject.org/events/20151107.export.CSV.zip",
+      "zip_member": "20151107.export.CSV"
+    },
+    {
+      "bytes": 15441723,
+      "day": "20161101",
+      "file": "20161101.export.CSV.zip",
+      "publisher_last_modified": "Wed, 02 Nov 2016 07:00:24 GMT",
+      "publisher_md5": "a387a845c2a54f43dd1323a755559d58",
+      "sha256": "0d5046f3de5299a7f6a45ad4de5661837578b3bd4acf3810529c7e98a7821438",
+      "url": "https://data.gdeltproject.org/events/20161101.export.CSV.zip",
+      "zip_member": "20161101.export.CSV"
+    },
+    {
+      "bytes": 16433365,
+      "day": "20161102",
+      "file": "20161102.export.CSV.zip",
+      "publisher_last_modified": "Thu, 03 Nov 2016 07:00:26 GMT",
+      "publisher_md5": "5050ad643c792729b53898d021baa2bd",
+      "sha256": "cec9e3f7f19abc908e4651619845c98956e0d46ff59dc8a341a27f9e44061a76",
+      "url": "https://data.gdeltproject.org/events/20161102.export.CSV.zip",
+      "zip_member": "20161102.export.CSV"
+    },
+    {
+      "bytes": 16293565,
+      "day": "20161103",
+      "file": "20161103.export.CSV.zip",
+      "publisher_last_modified": "Fri, 04 Nov 2016 07:00:27 GMT",
+      "publisher_md5": "edb6274a80936fe1d4f798044e0b195c",
+      "sha256": "900941d4798f60ce93b278675dd1900a603d86f21d4b266ef84de16ccd25b1c6",
+      "url": "https://data.gdeltproject.org/events/20161103.export.CSV.zip",
+      "zip_member": "20161103.export.CSV"
+    },
+    {
+      "bytes": 15857396,
+      "day": "20161104",
+      "file": "20161104.export.CSV.zip",
+      "publisher_last_modified": "Sat, 05 Nov 2016 07:00:25 GMT",
+      "publisher_md5": "51a1cd07cc3d2c3ded072d78f3e3dfb2",
+      "sha256": "62738ff490e70b6281a37d53521db00b8893d8da380014001fcd4b4a0ad1572d",
+      "url": "https://data.gdeltproject.org/events/20161104.export.CSV.zip",
+      "zip_member": "20161104.export.CSV"
+    },
+    {
+      "bytes": 9747555,
+      "day": "20161105",
+      "file": "20161105.export.CSV.zip",
+      "publisher_last_modified": "Sun, 06 Nov 2016 07:00:17 GMT",
+      "publisher_md5": "e5a696fc8f0da05f8519626a06b7c460",
+      "sha256": "a209f8e8b983eb5434191d5a468c1a0e8397248638f380028f07524aa588ba57",
+      "url": "https://data.gdeltproject.org/events/20161105.export.CSV.zip",
+      "zip_member": "20161105.export.CSV"
+    },
+    {
+      "bytes": 8260419,
+      "day": "20161106",
+      "file": "20161106.export.CSV.zip",
+      "publisher_last_modified": "Mon, 07 Nov 2016 07:00:21 GMT",
+      "publisher_md5": "9506c072a9712ed66777856bd63313dd",
+      "sha256": "3348e8c3d647102f4336ba5fc2120d0b6eeb8aa1373477923968df2a8b36d130",
+      "url": "https://data.gdeltproject.org/events/20161106.export.CSV.zip",
+      "zip_member": "20161106.export.CSV"
+    },
+    {
+      "bytes": 14781979,
+      "day": "20161107",
+      "file": "20161107.export.CSV.zip",
+      "publisher_last_modified": "Tue, 08 Nov 2016 07:00:39 GMT",
+      "publisher_md5": "1384688fdf0cde73a35c6a2050d40bcf",
+      "sha256": "aa9ee8d1e570f222eaaee37339bb2c3dcdab8c659fb51e880b62de992ab20ca7",
+      "url": "https://data.gdeltproject.org/events/20161107.export.CSV.zip",
+      "zip_member": "20161107.export.CSV"
+    },
+    {
+      "bytes": 14847383,
+      "day": "20171101",
+      "file": "20171101.export.CSV.zip",
+      "publisher_last_modified": "Thu, 02 Nov 2017 07:00:29 GMT",
+      "publisher_md5": "2f9ec567fb139afbe54409475f31a5a7",
+      "sha256": "79ad4036a778cc7866a45264158ea09d63d1ae60cc9e2453ea0942722552c801",
+      "url": "https://data.gdeltproject.org/events/20171101.export.CSV.zip",
+      "zip_member": "20171101.export.CSV"
+    },
+    {
+      "bytes": 14247736,
+      "day": "20171102",
+      "file": "20171102.export.CSV.zip",
+      "publisher_last_modified": "Fri, 03 Nov 2017 07:00:23 GMT",
+      "publisher_md5": "41fde7382268b1c15829a1653bbdfa56",
+      "sha256": "d51e9b8c470d2f2786e2c32187a162d2c9a9c084a585f064834847d85494eed5",
+      "url": "https://data.gdeltproject.org/events/20171102.export.CSV.zip",
+      "zip_member": "20171102.export.CSV"
+    },
+    {
+      "bytes": 14130539,
+      "day": "20171103",
+      "file": "20171103.export.CSV.zip",
+      "publisher_last_modified": "Sat, 04 Nov 2017 07:00:24 GMT",
+      "publisher_md5": "05fc65a425648ce8db48e53830b9cbb6",
+      "sha256": "ed715b47c77eeffed3174841bef5a177d8ee7ced6bb272e23ecf3c23a65718b0",
+      "url": "https://data.gdeltproject.org/events/20171103.export.CSV.zip",
+      "zip_member": "20171103.export.CSV"
+    },
+    {
+      "bytes": 8059094,
+      "day": "20171104",
+      "file": "20171104.export.CSV.zip",
+      "publisher_last_modified": "Sun, 05 Nov 2017 07:00:15 GMT",
+      "publisher_md5": "d3d7bdb51037ca2dc13a9a9bea36d733",
+      "sha256": "9223e77773c709169635bb55a1c495f1f65f8a322aa5bba14e50d1bad5a3a415",
+      "url": "https://data.gdeltproject.org/events/20171104.export.CSV.zip",
+      "zip_member": "20171104.export.CSV"
+    },
+    {
+      "bytes": 7141134,
+      "day": "20171105",
+      "file": "20171105.export.CSV.zip",
+      "publisher_last_modified": "Mon, 06 Nov 2017 07:00:18 GMT",
+      "publisher_md5": "3d762576f788b743cf5ce1f4c6245d59",
+      "sha256": "bbd64449e4ace3387b102428b5bd27518a17e541202bb18464cddcc695a774aa",
+      "url": "https://data.gdeltproject.org/events/20171105.export.CSV.zip",
+      "zip_member": "20171105.export.CSV"
+    },
+    {
+      "bytes": 12781502,
+      "day": "20171106",
+      "file": "20171106.export.CSV.zip",
+      "publisher_last_modified": "Tue, 07 Nov 2017 07:00:33 GMT",
+      "publisher_md5": "1754828f2729c57382c6076410e85d82",
+      "sha256": "212dac47dd819e7ed8b08ec00a0edbbcc8b7890568ce1715835f5b6f1beabb8e",
+      "url": "https://data.gdeltproject.org/events/20171106.export.CSV.zip",
+      "zip_member": "20171106.export.CSV"
+    },
+    {
+      "bytes": 14829970,
+      "day": "20171107",
+      "file": "20171107.export.CSV.zip",
+      "publisher_last_modified": "Wed, 08 Nov 2017 07:00:37 GMT",
+      "publisher_md5": "460a7de0d92e44c9ef466d18be138e1f",
+      "sha256": "2b2ae93204503bfabb399c8761066d15239e46d0a8030f7f6f96073c2f69e49c",
+      "url": "https://data.gdeltproject.org/events/20171107.export.CSV.zip",
+      "zip_member": "20171107.export.CSV"
+    }
+  ],
+  "product": "GDELT Event Database 1.0 Daily Updates",
+  "publisher_checksum_index": "https://data.gdeltproject.org/events/md5sums",
+  "retrieved_at_utc": "2026-12-04T22:32:06+00:00"
+}

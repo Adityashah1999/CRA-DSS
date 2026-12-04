@@ -1,0 +1,115 @@
+{
+  "base_release_commit": "347ca5b95274adc62597ba89d0b9d770474d98b1",
+  "base_tree_sha": "39a48138199a080b4c5d83c40b9a380cd19f4878",
+  "browser_verification": {
+    "browser": "WebKit",
+    "browser_version": "27.2",
+    "frontend_errors": [],
+    "published_dashboard_commit": "347ca5b95274adc62597ba89d0b9d770474d98b1",
+    "reference_only": {
+      "country_results_withheld": true,
+      "http_health": "ok",
+      "reference_metrics_visible": true
+    },
+    "replayed_artifacts": {
+      "bahamas_2016_probability_and_explanation_unavailable": true,
+      "http_health": "ok",
+      "model_attribution_by_tab_verified": true,
+      "natural_earth_credit_visible": true,
+      "rf_ethiopia_target_2016_display": "78.76%",
+      "rf_map_2016_scored_countries_mapped": 169,
+      "source_links_and_case_scoped_review_verified": true,
+      "verified_vintage_labels": [
+        "UCDP v26.1",
+        "WDI 2026-11-11",
+        "V-Dem Core v16 2026-03"
+      ],
+      "xgb_ethiopia_target_2016_display": "77.48%"
+    }
+  },
+  "dependency_check": "53 compatible packages including editable cra-dss",
+  "map_coverage_by_target_year": [
+    {
+      "eligible": 196,
+      "forest_probabilities": 171,
+      "scored_rows_mapped": 169,
+      "target_year": 2014
+    },
+    {
+      "eligible": 196,
+      "forest_probabilities": 170,
+      "scored_rows_mapped": 168,
+      "target_year": 2015
+    },
+    {
+      "eligible": 196,
+      "forest_probabilities": 171,
+      "scored_rows_mapped": 169,
+      "target_year": 2016
+    },
+    {
+      "eligible": 196,
+      "forest_probabilities": 171,
+      "scored_rows_mapped": 169,
+      "target_year": 2017
+    },
+    {
+      "eligible": 196,
+      "forest_probabilities": 171,
+      "scored_rows_mapped": 169,
+      "target_year": 2018
+    }
+  ],
+  "matched_local_explanations": 854,
+  "original_unit_tests_passed": 47,
+  "packages": {
+    "altair": "5.5.0",
+    "pandas": "2.3.3",
+    "pillow": "12.3.0",
+    "scikit-learn": "1.7.2",
+    "shap": "0.54.1",
+    "streamlit": "1.51.0",
+    "xgboost": "3.1.3"
+  },
+  "phase1_replayed": [
+    "train",
+    "validation"
+  ],
+  "phase2_panel_sha256": "7a0e32a317002ca8133f0426d72b941208dfc0767df6ed17a202e7812bc8e6db",
+  "phase3_replayed_matching_exports": [
+    "metrics.json",
+    "validation-predictions.csv",
+    "shap-values.csv",
+    "shap-checks.json",
+    "tuning.csv"
+  ],
+  "phase5_unit_tests_passed": 53,
+  "python": "3.12.13",
+  "reference_files_sha256": {
+    "docs/phase1-reference/manifest.json": "39a664b69b4fceae9bdad0c94158ba14287ed3aa84651e8b84b11bfa227419ec",
+    "docs/phase1-reference/metrics.json": "95ed1d5e7c4aaca7230290f06cd912448ef316da73cf6c54f085c6fc256cf9f9",
+    "docs/phase1-reference/requirements-resolved.txt": "5020dfaf2e7ebfa275e250638634f8189c1d5b4d1c41530de32b0d41e0a9b18e",
+    "docs/phase2-reference/availability-by-region.csv": "1c42f5f08b9ed3a2d05e2cc03c8d70d6b87104a09ba07b77bef5cc01c44efc30",
+    "docs/phase2-reference/availability-by-year.csv": "40d28d0bbaa07af17e2f5579bec8d301fa5a7bc7bfd2414b3df81788d26c87f9",
+    "docs/phase2-reference/manifest.json": "f09ea9108cd447768e84790728b3599cbd32088b6a162354ab042fd24bff2e2d",
+    "docs/phase2-reference/metrics.json": "d2e7576873f94a493c11b3dce0d8b7131edd262b4bd57bd30d88ffbaf2c9ec99",
+    "docs/phase2-reference/requirements-resolved.txt": "5020dfaf2e7ebfa275e250638634f8189c1d5b4d1c41530de32b0d41e0a9b18e",
+    "docs/phase3-reference/calibration.csv": "091b290cc9ae41d2fc84a8c4e37fa9ddeff5cc72be6b0ff31c9e56e2a450ab41",
+    "docs/phase3-reference/figures/precision-recall.svg": "41f35331397ab4259d44ce19ba456891475a4be4b227274d4e7674ee2062f184",
+    "docs/phase3-reference/figures/reliability.svg": "b7249910472b3e9be8c7910581d9b8508af9eb493d5bf74c9dadf0d046d5d8bf",
+    "docs/phase3-reference/figures/shap-global.svg": "9adf7602d6d6f8d8c976d6c5ab00013ea1edffdb6e469b947720a6c01df88cb7",
+    "docs/phase3-reference/figures/shap-local.svg": "6001ce93ee8e70ed7a93b4e91a195b172db6cabc6d2fa768a57ca25ff535520c",
+    "docs/phase3-reference/manifest.json": "157cb7fa0eeaabc57b903a8aacb2ee3227fbc8e058bd9a8eded50290ab49557b",
+    "docs/phase3-reference/metrics.json": "0df2e4b23b590b87144f0c9cf725fa70345b338837c03f3f5c710f617eafd222",
+    "docs/phase3-reference/requirements-resolved.txt": "849510577b8e1ab6ea4b19f9ad44db8065362f058abc5536822e9db21821cb06",
+    "docs/phase3-reference/shap-checks.json": "353c8d967aba332a0e34260a3e4e88511e0ba69b9aa692fba3e452ad2edf3c3b",
+    "docs/phase3-reference/shap-global.csv": "f2ee64a4ffe457fffce08a6f97a6638ef06d09bd00f957f3b972ab93034c7275",
+    "docs/phase3-reference/shap-local.csv": "fbdd9477999fd452dcd01fe7f03090c7459698c68c964963bf06205e9a569db5",
+    "docs/phase3-reference/tuning.csv": "257af53c1c8e22993b07b987ac766d6b2c3338015e92e5c95dccefb33c3d0836",
+    "docs/phase4-reference/row-artifacts.json": "b56d691e83c6e8a34e5221996cf3455f11558fa8cedfd5fe2004022f552560c1",
+    "docs/phase4-reference/screenshots/country-overview.png": "3b242d3fd400009644b046c90c2f91ca5700ac5e3f9085137be8535a96991857",
+    "docs/phase4-reference/screenshots/human-review.png": "742b42b431e2c4f49c360ae63e0579858feb1e886435e642f134faea21bb6670",
+    "docs/phase4-reference/screenshots/model-validation.png": "70f7f360abd46ce390c5bb7930ca63e9a734a70b746985d7909b35650093760f",
+    "docs/phase4-reference/screenshots/xgboost-shap.png": "3b24dddf83b9e53fb8e2dc219115d3844dda8f3270e5748fcddcd44a8f47bc81"
+  }
+}

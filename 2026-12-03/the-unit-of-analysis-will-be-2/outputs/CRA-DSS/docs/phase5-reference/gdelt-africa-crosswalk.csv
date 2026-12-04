@@ -1,0 +1,54 @@
+fips,wb_code,country_name,mapping_source
+AO,AGO,Angola,Natural Earth v5.1.2 admin-0 countries
+BY,BDI,Burundi,Natural Earth v5.1.2 admin-0 countries
+BN,BEN,Benin,Natural Earth v5.1.2 admin-0 countries
+UV,BFA,Burkina Faso,Natural Earth v5.1.2 admin-0 countries
+BC,BWA,Botswana,Natural Earth v5.1.2 admin-0 countries
+CT,CAF,Central African Republic,Natural Earth v5.1.2 admin-0 countries
+IV,CIV,Ivory Coast,Natural Earth v5.1.2 admin-0 countries
+CM,CMR,Cameroon,Natural Earth v5.1.2 admin-0 countries
+CG,COD,DR Congo (Zaire),Natural Earth v5.1.2 admin-0 countries
+CF,COG,Congo,Natural Earth v5.1.2 admin-0 countries
+CN,COM,Comoros,Natural Earth v5.1.2 tiny country points
+CV,CPV,Cape Verde,GDELT 1.0 country-level action location recorded 2017-11-01 to 2017-11-07
+DJ,DJI,Djibouti,Natural Earth v5.1.2 admin-0 countries
+AG,DZA,Algeria,Natural Earth v5.1.2 admin-0 countries
+ER,ERI,Eritrea,Natural Earth v5.1.2 admin-0 countries
+ET,ETH,Ethiopia,Natural Earth v5.1.2 admin-0 countries
+GB,GAB,Gabon,Natural Earth v5.1.2 admin-0 countries
+GH,GHA,Ghana,Natural Earth v5.1.2 admin-0 countries
+GV,GIN,Guinea,Natural Earth v5.1.2 admin-0 countries
+GA,GMB,Gambia,Natural Earth v5.1.2 admin-0 countries
+PU,GNB,Guinea-Bissau,Natural Earth v5.1.2 admin-0 countries
+EK,GNQ,Equatorial Guinea,Natural Earth v5.1.2 admin-0 countries
+KE,KEN,Kenya,Natural Earth v5.1.2 admin-0 countries
+LI,LBR,Liberia,Natural Earth v5.1.2 admin-0 countries
+LY,LBY,Libya,Natural Earth v5.1.2 admin-0 countries
+LT,LSO,Lesotho,Natural Earth v5.1.2 admin-0 countries
+MO,MAR,Morocco,Natural Earth v5.1.2 admin-0 countries
+MA,MDG,Madagascar (Malagasy),Natural Earth v5.1.2 admin-0 countries
+ML,MLI,Mali,Natural Earth v5.1.2 admin-0 countries
+MZ,MOZ,Mozambique,Natural Earth v5.1.2 admin-0 countries
+MR,MRT,Mauritania,Natural Earth v5.1.2 admin-0 countries
+MP,MUS,Mauritius,Natural Earth v5.1.2 tiny country points
+MI,MWI,Malawi,Natural Earth v5.1.2 admin-0 countries
+WA,NAM,Namibia,Natural Earth v5.1.2 admin-0 countries
+NG,NER,Niger,Natural Earth v5.1.2 admin-0 countries
+NI,NGA,Nigeria,Natural Earth v5.1.2 admin-0 countries
+RW,RWA,Rwanda,Natural Earth v5.1.2 admin-0 countries
+SU,SDN,Sudan,Natural Earth v5.1.2 admin-0 countries
+SG,SEN,Senegal,Natural Earth v5.1.2 admin-0 countries
+SL,SLE,Sierra Leone,Natural Earth v5.1.2 admin-0 countries
+SO,SOM,Somalia,Natural Earth v5.1.2 admin-0 countries
+OD,SSD,South Sudan,GDELT 1.0 country-level action location recorded 2017-11-01 to 2017-11-07
+TP,STP,Sao Tome and Principe,Natural Earth v5.1.2 tiny country points
+WZ,SWZ,Kingdom of eSwatini (Swaziland),Natural Earth v5.1.2 admin-0 countries
+SE,SYC,Seychelles,GDELT 1.0 country-level action location recorded 2017-11-01 to 2017-11-07
+CD,TCD,Chad,Natural Earth v5.1.2 admin-0 countries
+TO,TGO,Togo,Natural Earth v5.1.2 admin-0 countries
+TS,TUN,Tunisia,Natural Earth v5.1.2 admin-0 countries
+TZ,TZA,Tanzania,Natural Earth v5.1.2 admin-0 countries
+UG,UGA,Uganda,Natural Earth v5.1.2 admin-0 countries
+SF,ZAF,South Africa,Natural Earth v5.1.2 admin-0 countries
+ZA,ZMB,Zambia,Natural Earth v5.1.2 admin-0 countries
+ZI,ZWE,Zimbabwe (Rhodesia),Natural Earth v5.1.2 admin-0 countries

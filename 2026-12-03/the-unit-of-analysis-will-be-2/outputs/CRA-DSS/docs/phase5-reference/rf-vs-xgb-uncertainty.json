@@ -1,0 +1,106 @@
+{
+  "analysis": "Conditional comparison on the previously examined Phase 3 validation block",
+  "bootstrap": {
+    "requested_replicates": 5000,
+    "seed": 1705,
+    "unit": "country",
+    "valid_replicates": 5000
+  },
+  "country_clusters": 172,
+  "difference_rf_minus_xgb": {
+    "average_precision": {
+      "percentile_interval_95": [
+        -0.013107941170534406,
+        0.025676622405260308
+      ],
+      "point": 0.0056401061811227615
+    },
+    "brier_score": {
+      "percentile_interval_95": [
+        -0.0014857608193928177,
+        0.001068032614718041
+      ],
+      "point": -0.00017336741872450018
+    }
+  },
+  "feature_group": "ucdp_plus_combined",
+  "leave_one_target_year_out_rf_minus_xgb": [
+    {
+      "average_precision": -0.0005766417183571404,
+      "brier_score": -0.0001968217883762599,
+      "omitted_target_year": 2014,
+      "positives": 137,
+      "rows": 683
+    },
+    {
+      "average_precision": 0.004144175750862122,
+      "brier_score": -9.664471091282156e-05,
+      "omitted_target_year": 2015,
+      "positives": 135,
+      "rows": 684
+    },
+    {
+      "average_precision": 0.00588508054746828,
+      "brier_score": 2.3540151265072362e-07,
+      "omitted_target_year": 2016,
+      "positives": 131,
+      "rows": 683
+    },
+    {
+      "average_precision": 0.010276357055150065,
+      "brier_score": -0.00041385520848384594,
+      "omitted_target_year": 2017,
+      "positives": 134,
+      "rows": 683
+    },
+    {
+      "average_precision": 0.00789266475543049,
+      "brier_score": -0.00015986311929135771,
+      "omitted_target_year": 2018,
+      "positives": 135,
+      "rows": 683
+    }
+  ],
+  "positives": 168,
+  "prediction_export_sha256": "cf32bb26c494921d1c31555547d70612154efb75811152698abe800b36d93125",
+  "random_forest": {
+    "average_precision": {
+      "percentile_interval_95": [
+        0.795717753464298,
+        0.9271389385542101
+      ],
+      "point": 0.8719673647864744
+    },
+    "brier_score": {
+      "percentile_interval_95": [
+        0.043082792053860515,
+        0.0775877627771573
+      ],
+      "point": 0.0597073644274981
+    }
+  },
+  "rows": 854,
+  "target_years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018
+  ],
+  "xgboost": {
+    "average_precision": {
+      "percentile_interval_95": [
+        0.7888917793573333,
+        0.9225837220656921
+      ],
+      "point": 0.8663272586053516
+    },
+    "brier_score": {
+      "percentile_interval_95": [
+        0.04284371856384298,
+        0.07812729887429237
+      ],
+      "point": 0.0598807318462226
+    }
+  }
+}

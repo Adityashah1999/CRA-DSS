@@ -27,6 +27,10 @@ The [Phase 3 reference run](phase3.md#reference-run) compares XGBoost with the P
 
 The [Phase 4 dashboard](phase4.md) uses the recorded Phase 3 validation run. It shows Random Forest probabilities and a geographic view, displays the XGBoost SHAP results in their own tab, and provides cited prompts for human review. The dissertation can use the verified screenshots to describe the fixed-vintage interface. A real-time forecast display depends on a verified point-in-time data pipeline.
 
+## Phase 5 · Research validation and close-out
+
+The [Phase 5 verification](phase5.md) replays the published validation outputs and checks the dashboard from a clean checkout. It adds conditional, paired uncertainty intervals and an archived GDELT coverage audit. The audit leaves sentiment modelling as a future extension. The [evidence register](final-evidence-register.md), [demonstration checklist](demonstration-checklist.md), and [report-change register](report-change-register.md) support the dissertation write-up and demonstration.
+
 ## Dissertation record
 
 Update the [changelog](../CHANGELOG.md) when a change affects the study population, outcome definition, predictor timing, licence, evaluation or interpretation. Record the rationale, affected dissertation section and whether an earlier table, figure or result needs regeneration.

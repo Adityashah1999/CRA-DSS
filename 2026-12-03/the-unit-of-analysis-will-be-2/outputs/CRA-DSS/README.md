@@ -2,7 +2,7 @@
 
 Conflict Risk Assessment and Decision Support System is an MSc Data Science research prototype. The initial objective is to estimate the probability of state-based armed conflict in the next calendar year for each eligible country-year.
 
-Phase 1 constructs the pinned UCDP panel and fits the Logistic Regression baseline. Phase 2 adds World Bank and V-Dem indicators and a Random Forest comparison. Phase 3 compares XGBoost on the same matched observations and reports calibration and SHAP explanations. Phase 4 presents the verified retrospective results in Streamlit.
+Phase 1 constructs the pinned UCDP panel and fits the Logistic Regression baseline. Phase 2 adds World Bank and V-Dem indicators and a Random Forest comparison. Phase 3 compares XGBoost on the same matched observations and reports calibration and SHAP explanations. Phase 4 presents the verified retrospective results in Streamlit. Phase 5 verifies the release, quantifies paired validation uncertainty and audits historical media-tone feasibility.
 
 ## Research documents
 
@@ -11,6 +11,7 @@ Phase 1 constructs the pinned UCDP panel and fits the Logistic Regression baseli
 - [Phase 2 protocol and results](docs/phase2.md) documents the World Bank and V-Dem joins, chronological validation and publication audit.
 - [Phase 3 protocol and results](docs/phase3.md) documents training-only tuning, matched model comparisons, calibration and SHAP.
 - [Phase 4 dashboard](docs/phase4.md) documents the country views, model attribution, risk bands and human review.
+- [Phase 5 research validation](docs/phase5.md) records the clean-checkout replay, model uncertainty and GDELT decision.
 - [Development plan](docs/development-plan.md) gives the work sequence and acceptance criteria.
 - [Changelog](CHANGELOG.md) records design decisions that affect the dissertation.
 
@@ -30,6 +31,7 @@ CRA-DSS/
     evaluation/         Temporal splitting, metrics and scientific figures
     explainability/     XGBoost SHAP explanations
     dashboard/          Retrospective Streamlit interface
+    research/           Phase 5 uncertainty and media feasibility audit
   tests/                Standard-library unit tests
   requirements-baseline.txt
   requirements-phase3.txt
@@ -132,3 +134,12 @@ From the project directory, install the dashboard dependencies and the project i
 Launch without the two run arguments to browse the published validation comparison, global XGBoost SHAP summary and two local examples. For country selection, the probability map and country trends, use the pinned runs or replay them in the Phase 3 reference environment. Keep that replay environment separate if its resolved dependencies conflict with Streamlit. Use `requirements.txt` for the full unit suite.
 
 The country overview uses full-feature Random Forest probabilities. The XGBoost SHAP tab shows XGBoost's own probability and contributions. The dashboard labels the data vintage, flags unavailable country-year estimates, and offers cited discussion prompts after a human-review acknowledgment. [Dashboard methods and screenshots](docs/phase4.md)
+
+## Phase 5 dissertation evidence
+
+The clean checkout reproduced the Phase 1 train and validation metrics and the Phase 2 and 3 inputs and validation outputs. The paired Random Forest–XGBoost intervals include zero for AP and Brier differences on the already examined validation block. The dated GDELT audit found a publication gap at the first pilot training origin. Sentiment modelling remains a future research extension.
+
+- [Final evidence register](docs/final-evidence-register.md) lists code revisions, data vintages, model settings, metrics, figures and screenshots.
+- [Demonstration checklist](docs/demonstration-checklist.md) covers the actual dashboard views and their interpretation.
+- [Report-change register](docs/report-change-register.md) maps evidence and limitations to dissertation sections.
+- [Reproduction commands](docs/phase5.md) and [GDELT archive and feasibility audit](docs/gdelt-tone-feasibility.md) document the standalone Phase 5 analyses.

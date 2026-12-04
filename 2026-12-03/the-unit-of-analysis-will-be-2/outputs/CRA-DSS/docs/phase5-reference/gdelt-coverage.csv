@@ -1,0 +1,6 @@
+origin_year,target_year,eligible_rows,phase2_matched_rows,matched_rows_with_action_code,matched_rows_with_five_urls,archive_window_passes_publication_screen,publication_screened_rows,publication_screened_positives
+2013,2014,53,52,52,50,False,0,0
+2014,2015,53,51,51,50,True,50,16
+2015,2016,53,52,52,51,True,51,18
+2016,2017,53,52,52,50,True,50,15
+2017,2018,53,52,52,50,True,50,15

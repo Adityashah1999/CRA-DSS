@@ -2,6 +2,17 @@
 
 Record research design and implementation changes that could affect the dissertation. For each entry, include the decision, rationale, affected dissertation section and any prior outputs that need to be regenerated.
 
+## Phase 5 · 2026-12-04
+
+| Decision | Rationale and dissertation impact |
+| --- | --- |
+| Replayed the Phase 1–3 validation outputs and checked both dashboard startup modes from a clean checkout. | The replication appendix can cite the saved comparison and browser checks. The earlier reference outputs remain the dissertation evidence. |
+| Added paired country-resampled uncertainty for the saved Random Forest and XGBoost predictions and a leave-one-target-year-out check. | The Results chapter should report the observed validation ordering with both intervals crossing zero and describe the reused validation period. |
+| Audited 35 pinned GDELT 1.0 exports for Africa country-years. A post-origin archive modification date blocks the planned tuning fit. | The Data and Future Work sections should document the publication screen and the media coverage gaps. The Streamlit dashboard uses the verified fixed-vintage inputs. |
+| Added the evidence register, demonstration checklist and chapter-by-section report-change register. | The dissertation’s figures, screenshots and reproducibility appendix can cite immutable sources and the verified scope of the research prototype. |
+
+All 53 tests passed. The GDELT feasibility audit reported coverage and retained sentiment analysis as a future extension. [Phase 5 verification and results](docs/phase5.md)
+
 ## Phase 4 · 2026-12-04
 
 | Decision | Rationale and dissertation impact |

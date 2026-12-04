@@ -1,0 +1,20 @@
+{
+  "all_ingestion_screened_url_groups": 134127,
+  "archive_bytes": 410162189,
+  "archive_index_sha256": "1ae56a0774760164b550b815133bb48d91edff4352ef4d9140196dc4c0c6d3a2",
+  "archives_verified": 35,
+  "matching_url_minimum": 5,
+  "mode": "coverage and feasibility audit",
+  "model_scores_generated": false,
+  "phase2_panel_sha256": "7a0e32a317002ca8133f0426d72b941208dfc0767df6ed17a202e7812bc8e6db",
+  "pilot_tuning_fold_supported": false,
+  "planned_buffer_target": 2017,
+  "planned_evaluation_target": 2018,
+  "planned_fit_targets": [
+    2014,
+    2015,
+    2016
+  ],
+  "planned_tuning_fit_target": 2014,
+  "planned_tuning_score_target": 2016
+}
