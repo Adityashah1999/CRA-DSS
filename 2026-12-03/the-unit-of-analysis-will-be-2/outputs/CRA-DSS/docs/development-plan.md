@@ -1,0 +1,30 @@
+# Development plan
+
+## Phase 0 · Requirements and feasibility
+
+This phase established the project scaffold, source assessment and study protocol.
+
+## Phase 1 · Reproduce the UCDP baseline
+
+1. Acquire the two pinned UCDP archives and record provenance. Implement the country-year roster and the conflict-to-country mapping in `cra_dss.data`.
+2. Audit source schema, date ranges, state membership, unmatched location codes, duplicate keys and exclusions. Review the mapping and eligibility decisions before scoring. Check class support during development on training and validation rows and report test class counts with the frozen evaluation.
+3. Build the exact-year lag and target in `cra_dss.features`. Add tests for interstate rows with multiple country codes, duplicate keys, missing years, the final year without a next-year outcome, and exclusions. Check that evaluation consumes the chronological split and the predictor allowlist.
+4. Fit and evaluate the fixed Logistic Regression and comparators in `cra_dss.models` and `cra_dss.evaluation`. Save the manifest, cohort audit and held-out outputs. Close the phase after a clean rerun reproduces the recorded evaluation.
+
+The [Phase 1 commands](../README.md#run-phase-1) expose audit, validation and test stages. Each stage writes a separate run record. Phase 1 is complete for the pinned retrospective experiment. The [reference run](baseline.md#reference-run) was reproduced from the recorded environment.
+
+## Phase 2 · Assess incremental data value
+
+Audit one World Bank indicator and one V-Dem Core indicator before expanding the feature set. Record their country crosswalks, release dates, missingness and usable years. Choose transformations using pre-test years and compare each addition with the UCDP baseline on identical eligible rows. Once the phase 1 test is scored, use those years for exploratory comparisons and reserve an untouched later block for any confirmatory comparison. Work with archived releases to assess sensitivity to revisions and to define a point-in-time subset. Scope GDELT as an optional media feature. Any ACLED experiment depends on the access and consent described in the feasibility assessment.
+
+## Phase 3 · Compare models and explain predictions
+
+After the Logistic Regression pipeline and feature timing are stable, compare XGBoost on the same cohort and chronological protocol. Select any tuning settings within pre-test years. Record ranking and probability metrics on the held-out split. Document coefficient summaries for Logistic Regression and use SHAP to describe how XGBoost inputs contributed to predictions.
+
+## Phase 4 · Build the Streamlit interface
+
+Read versioned evaluation or prediction artifacts from Streamlit. Show the country, forecast origin, target year, data vintage, probability and associated explanation where available. Include a clear unavailable state for incomplete inputs. A forecast display depends on a verified point-in-time data pipeline. Retrospective views use their recorded evaluation run.
+
+## Dissertation record
+
+Update the [changelog](../CHANGELOG.md) when a change affects the study population, outcome definition, predictor timing, licence, evaluation or interpretation. Record the rationale, affected dissertation section and whether an earlier table, figure or result needs regeneration.

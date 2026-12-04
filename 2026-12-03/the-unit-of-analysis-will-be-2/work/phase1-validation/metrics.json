@@ -1,0 +1,65 @@
+{
+  "train": {
+    "negatives": 3550,
+    "positives": 636,
+    "prevalence": 0.15193502150023888,
+    "rows": 4186
+  },
+  "validation": {
+    "annual": [
+      {
+        "negatives": 165,
+        "positives": 31,
+        "prevalence": 0.15816326530612246,
+        "rows": 196,
+        "target_year": 2014
+      },
+      {
+        "negatives": 163,
+        "positives": 33,
+        "prevalence": 0.1683673469387755,
+        "rows": 196,
+        "target_year": 2015
+      },
+      {
+        "negatives": 158,
+        "positives": 38,
+        "prevalence": 0.19387755102040816,
+        "rows": 196,
+        "target_year": 2016
+      },
+      {
+        "negatives": 162,
+        "positives": 34,
+        "prevalence": 0.17346938775510204,
+        "rows": 196,
+        "target_year": 2017
+      },
+      {
+        "negatives": 163,
+        "positives": 33,
+        "prevalence": 0.1683673469387755,
+        "rows": 196,
+        "target_year": 2018
+      }
+    ],
+    "models": {
+      "logistic_regression": {
+        "average_precision": 0.6981545926600872,
+        "brier_score": 0.05887037258087496
+      },
+      "persistence": {
+        "average_precision": 0.6981545926600872,
+        "brier_score": 0.06224489795918367
+      },
+      "prevalence": {
+        "average_precision": 0.17244897959183675,
+        "brier_score": 0.14313115150615485
+      }
+    },
+    "negatives": 811,
+    "positives": 169,
+    "prevalence": 0.17244897959183675,
+    "rows": 980
+  }
+}
