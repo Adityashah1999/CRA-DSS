@@ -1,0 +1,11 @@
+split,region,phase1_eligible,phase1_positives,wdi_complete,vdem_complete,matched,matched_positives,wdi_snapshot_by_origin,vdem_snapshot_by_origin,prior_to_public_vdem,log_gdp_per_capita_observed,log_gdp_per_capita_outside_roster,log_gdp_per_capita_unmapped,log_gdp_per_capita_provider_row_absent,log_gdp_per_capita_provider_value_missing,log_population_observed,log_population_outside_roster,log_population_unmapped,log_population_provider_row_absent,log_population_provider_value_missing,v2x_polyarchy_observed,v2x_polyarchy_outside_roster,v2x_polyarchy_unmapped,v2x_polyarchy_provider_row_absent,v2x_polyarchy_provider_value_missing,v2x_jucon_observed,v2x_jucon_outside_roster,v2x_jucon_unmapped,v2x_jucon_provider_row_absent,v2x_jucon_provider_value_missing,log_gdp_per_capita_archive_observed,log_gdp_per_capita_archive_value_absent,log_gdp_per_capita_archive_edition_unchecked,log_gdp_per_capita_archive_not_mapped,log_population_archive_observed,log_population_archive_value_absent,log_population_archive_edition_unchecked,log_population_archive_not_mapped
+train,Africa,1139,256,1066,1087,1066,237,0,0,1139,1066,52,0,0,21,1087,52,0,0,0,1087,52,0,0,0,1087,52,0,0,0,0,0,1087,52,0,0,1087,52
+train,Americas,770,59,735,567,567,54,0,0,770,735,35,0,0,0,735,35,0,0,0,567,35,168,0,0,567,35,168,0,0,0,0,735,35,0,0,735,35
+train,Asia,940,188,843,712,659,167,0,0,940,843,44,21,0,32,875,44,21,0,0,712,44,184,0,0,712,44,184,0,0,0,0,875,65,0,0,875,65
+train,Europe,1007,44,881,828,826,31,0,0,1007,881,50,45,0,31,912,50,45,0,0,828,50,129,0,0,828,50,129,0,0,0,0,912,95,0,0,912,95
+train,Middle East,330,89,313,300,300,84,0,0,330,313,15,2,0,0,313,15,2,0,0,313,15,2,0,0,300,15,2,0,13,0,0,313,17,0,0,313,17
+validation,Africa,265,79,259,265,259,78,0,0,159,259,0,0,0,6,265,0,0,0,0,265,0,0,0,0,265,0,0,0,0,152,7,106,0,157,2,106,0
+validation,Americas,175,9,175,135,135,9,0,0,105,175,0,0,0,0,175,0,0,0,0,135,0,40,0,0,135,0,40,0,0,100,5,70,0,105,0,70,0
+validation,Asia,220,34,210,175,165,34,0,0,132,210,0,5,0,5,215,0,5,0,0,175,0,45,0,0,175,0,45,0,0,121,8,86,5,128,1,86,5
+validation,Europe,245,14,236,220,220,14,0,0,147,236,0,5,0,4,240,0,5,0,0,220,0,25,0,0,220,0,25,0,0,131,13,96,5,144,0,96,5
+validation,Middle East,75,33,75,75,75,33,0,0,45,75,0,0,0,0,75,0,0,0,0,75,0,0,0,0,75,0,0,0,0,41,4,30,0,45,0,30,0

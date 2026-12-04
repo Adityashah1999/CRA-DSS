@@ -1,0 +1,96 @@
+{
+  "controls": {
+    "persistence": {
+      "average_precision": 0.7109648048654799,
+      "brier_score": 0.06908665105386416
+    },
+    "training_prevalence": {
+      "average_precision": 0.19672131147540983,
+      "brier_score": 0.15886764950018026
+    }
+  },
+  "models": {
+    "combined": {
+      "logistic_regression": {
+        "average_precision": 0.579805944294043,
+        "brier_score": 0.11376689667916658
+      },
+      "random_forest": {
+        "average_precision": 0.6377849335821751,
+        "brier_score": 0.10410891938114594
+      }
+    },
+    "political_only": {
+      "logistic_regression": {
+        "average_precision": 0.29867560279496547,
+        "brier_score": 0.1483876913578864
+      },
+      "random_forest": {
+        "average_precision": 0.33611350501213155,
+        "brier_score": 0.14230888833225402
+      }
+    },
+    "socioeconomic_only": {
+      "logistic_regression": {
+        "average_precision": 0.5568044207626525,
+        "brier_score": 0.11770361192944172
+      },
+      "random_forest": {
+        "average_precision": 0.5518532188418342,
+        "brier_score": 0.11485094319562222
+      }
+    },
+    "ucdp": {
+      "logistic_regression": {
+        "average_precision": 0.7109648048654799,
+        "brier_score": 0.06528306086327301
+      },
+      "random_forest": {
+        "average_precision": 0.7109648048654799,
+        "brier_score": 0.06508455752440435
+      }
+    },
+    "ucdp_plus_combined": {
+      "logistic_regression": {
+        "average_precision": 0.8358184102691784,
+        "brier_score": 0.06110605549229959
+      },
+      "random_forest": {
+        "average_precision": 0.8719673647864744,
+        "brier_score": 0.059707364427498105
+      }
+    },
+    "ucdp_plus_political": {
+      "logistic_regression": {
+        "average_precision": 0.7764469403451321,
+        "brier_score": 0.06522758462044496
+      },
+      "random_forest": {
+        "average_precision": 0.7941202236893127,
+        "brier_score": 0.06952065700594488
+      }
+    },
+    "ucdp_plus_socioeconomic": {
+      "logistic_regression": {
+        "average_precision": 0.8318168431443227,
+        "brier_score": 0.06141287327612284
+      },
+      "random_forest": {
+        "average_precision": 0.8473539503783171,
+        "brier_score": 0.060769304947677745
+      }
+    }
+  },
+  "train": {
+    "negatives": 2845,
+    "positives": 573,
+    "prevalence": 0.1676418958455237,
+    "rows": 3418
+  },
+  "validation": {
+    "negatives": 686,
+    "positives": 168,
+    "prevalence": 0.19672131147540983,
+    "rows": 854
+  }
+}

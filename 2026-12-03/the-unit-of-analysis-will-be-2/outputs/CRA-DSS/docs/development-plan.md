@@ -17,6 +17,8 @@ The [Phase 1 commands](../README.md#run-phase-1) expose audit, validation and te
 
 Audit one World Bank indicator and one V-Dem Core indicator before expanding the feature set. Record their country crosswalks, release dates, missingness and usable years. Choose transformations using pre-test years and compare each addition with the UCDP baseline on identical eligible rows. Once the phase 1 test is scored, use those years for exploratory comparisons and reserve an untouched later block for any confirmatory comparison. Work with archived releases to assess sensitivity to revisions and to define a point-in-time subset. Scope GDELT as an optional media feature. Any ACLED experiment depends on the access and consent described in the feasibility assessment.
 
+The [Phase 2 reference run](phase2.md#reference-run) completes the fixed-vintage validation comparison. The publication audit checked three November WDI editions. A point-in-time evaluation of earlier V-Dem and UCDP releases remains a separate study design.
+
 ## Phase 3 · Compare models and explain predictions
 
 After the Logistic Regression pipeline and feature timing are stable, compare XGBoost on the same cohort and chronological protocol. Select any tuning settings within pre-test years. Record ranking and probability metrics on the held-out split. Document coefficient summaries for Logistic Regression and use SHAP to describe how XGBoost inputs contributed to predictions.

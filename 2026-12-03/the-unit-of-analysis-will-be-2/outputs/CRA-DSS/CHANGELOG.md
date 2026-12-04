@@ -2,6 +2,25 @@
 
 Record research design and implementation changes that could affect the dissertation. For each entry, include the decision, rationale, affected dissertation section and any prior outputs that need to be regenerated.
 
+## 0.3.1 · 2026-12-04
+
+- Reverified the clean Phase 1 tree and its published reference files before running Phase 2. Git bundle delivery files are now ignored by the workspace.
+- Added separate audit, Logistic Regression and Random Forest runs. The manifest records the selected learner and a digest of the matched country-year keys, so the dissertation can cite the same cohort for each learner.
+- Designated the four UCDP-centred comparisons as the primary results. The original outcome, split years and feature definitions still govern the experiment.
+
+### Release verification
+
+The World Bank and V-Dem integration rerun reproduced the reference coverage and all validation scores. All 33 tests passed. On the 854 matched validation rows, adding both indicator groups to UCDP gave Logistic Regression 0.8358 Average Precision and 0.0611 Brier score, and Random Forest 0.8720 and 0.0597. The corresponding UCDP-only scores were 0.7110 and 0.0653 for Logistic Regression and 0.7110 and 0.0651 for Random Forest. The dissertation should report the complete-case coverage and the retrospective release timing. The publication checks for two World Bank archive years remain unresolved, and the previous test block was excluded. [Phase 2 results](docs/phase2.md#reference-run)
+
+## 0.3.0 · 2026-12-04
+
+| Decision | Rationale and dissertation impact |
+| --- | --- |
+| Removed 22,006 tracked scratch paths, including duplicate data, run directories and virtual environments. Preserved the canonical Phase 1 references and added local ignore rules. | The replication appendix should link to the versioned reference records and document the separately acquired source files. |
+| Added lag-two WDI GDP per capita and population and two V-Dem Core governance indices. Joined through a dated state crosswalk and retained explicit missingness reasons. | The Data and Methods chapters should specify the exact year, identifiers, geographic transitions and complete-case attrition. |
+| Compared socioeconomic-only, political-only, combined and incremental feature sets with refitted UCDP controls on one matched cohort. Used fixed Logistic Regression and Random Forest settings and the original validation period. | The Results chapter should report paired validation scores and coverage. Previously examined test years fall outside this run. |
+| Audited selected historical World Bank archives and the public V-Dem release schedule. | The Limitations chapter should distinguish archive presence from availability of the exact revised values used in the experiment. |
+
 ## 0.2.0 · 2026-12-03
 
 | Decision | Rationale and dissertation impact |

@@ -1,0 +1,3 @@
+# Local scratch and Git bundle delivery artifacts for this project.
+/work/
+/outputs/*.bundle

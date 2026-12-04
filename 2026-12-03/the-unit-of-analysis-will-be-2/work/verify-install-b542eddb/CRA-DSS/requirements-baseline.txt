@@ -1,3 +1,0 @@
-# Direct dependencies for the planned Logistic Regression baseline.
-pandas==2.3.3
-scikit-learn==1.7.2

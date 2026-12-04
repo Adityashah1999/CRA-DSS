@@ -1,0 +1,179 @@
+{
+  "analysis": "fixed-vintage retrospective chronological validation",
+  "cohort": "Phase 1 eligible, with all four external predictors observed for fitting and scoring",
+  "created_at_utc": "2026-12-04T18:08:46+00:00",
+  "crosswalk_sha256": "5e0c3f17bc8b5e300910f6e0b31314797e985faa67dcdb032d6079f4cfa10dbc",
+  "feature_groups": {
+    "combined": [
+      "log_gdp_per_capita",
+      "log_population",
+      "v2x_polyarchy",
+      "v2x_jucon"
+    ],
+    "political_only": [
+      "v2x_polyarchy",
+      "v2x_jucon"
+    ],
+    "socioeconomic_only": [
+      "log_gdp_per_capita",
+      "log_population"
+    ],
+    "ucdp": [
+      "lag_activity"
+    ],
+    "ucdp_plus_combined": [
+      "lag_activity",
+      "log_gdp_per_capita",
+      "log_population",
+      "v2x_polyarchy",
+      "v2x_jucon"
+    ],
+    "ucdp_plus_political": [
+      "lag_activity",
+      "v2x_polyarchy",
+      "v2x_jucon"
+    ],
+    "ucdp_plus_socioeconomic": [
+      "lag_activity",
+      "log_gdp_per_capita",
+      "log_population"
+    ]
+  },
+  "indicator_sources": {
+    "log_gdp_per_capita": {
+      "file": "wdi-gdp.json",
+      "indicator": "NY.GDP.PCAP.KD",
+      "license": "CC BY 4.0 with World Bank terms",
+      "release": "2026-11-11",
+      "sha256": "45eaad86fbe92f11e42d10bd25c5383e0aac3c0d6ba15470273042e9bf6791b8",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?source=2&format=json&date=1988:2015&per_page=10000"
+    },
+    "log_population": {
+      "file": "wdi-population.json",
+      "indicator": "SP.POP.TOTL",
+      "license": "CC BY 4.0 with World Bank terms",
+      "release": "2026-11-11",
+      "sha256": "a9111619f036b08a7dff3049548a01dd7fd745826973751781e493d521d482b8",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?source=2&format=json&date=1988:2015&per_page=10000"
+    },
+    "vdem": {
+      "file": "V-Dem-CY-Core-v16_csv.zip",
+      "first_public_release": "2016-01-04",
+      "license": "CC BY-SA 4.0",
+      "release_month": "2026-03",
+      "sha256": "9055455c4adacd1ad9e78f1a7f3ac0768bdf26992e7651c0602a43ca7bdd4506",
+      "url": "https://www.v-dem.net/media/datasets/V-Dem-CY-Core-v16_csv.zip",
+      "version": "16 Core"
+    },
+    "wdi_economies": {
+      "file": "wdi-economies.json",
+      "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+      "url": "https://api.worldbank.org/v2/country?format=json&per_page=400"
+    },
+    "wdi_publication_archives": {
+      "2014_gdp": {
+        "archive_edition": "2014-11",
+        "file": "wdi-archive-2014-gdp.json",
+        "indicator": "NY.GDP.PCAP.KD",
+        "sha256": "54ec26c21445f115ee6f1db52e92f1ae10b2084fb4b01f23da1b471d0039d113",
+        "url": "https://api.worldbank.org/v2/sources/57/country/all/series/NY.GDP.PCAP.KD/time/yr2012/version/201411/data?format=json&per_page=300"
+      },
+      "2014_population": {
+        "archive_edition": "2014-11",
+        "file": "wdi-archive-2014-population.json",
+        "indicator": "SP.POP.TOTL",
+        "sha256": "d069b6344e4fa254ceaad04be4b6e347587cf8025045f05f0123592527cf9415",
+        "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SP.POP.TOTL/time/yr2012/version/201411/data?format=json&per_page=300"
+      },
+      "2016_gdp": {
+        "archive_edition": "2016-11",
+        "file": "wdi-archive-2016-gdp.json",
+        "indicator": "NY.GDP.PCAP.KD",
+        "sha256": "ec79844845d04ce9ebdaf83288259291124cff3aee1387b31c1070ec30e267f9",
+        "url": "https://api.worldbank.org/v2/sources/57/country/all/series/NY.GDP.PCAP.KD/time/YR2014/version/201611/data?format=json&per_page=400"
+      },
+      "2016_population": {
+        "archive_edition": "2016-11",
+        "file": "wdi-archive-2016-population.json",
+        "indicator": "SP.POP.TOTL",
+        "sha256": "a36174ef630f0093233be0dca969da72d27e2428929bd8d4dc84524603460651",
+        "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SP.POP.TOTL/time/YR2014/version/201611/data?format=json&per_page=400"
+      },
+      "2017_gdp": {
+        "archive_edition": "2017-11",
+        "file": "wdi-archive-2017-gdp.json",
+        "indicator": "NY.GDP.PCAP.KD",
+        "sha256": "79de85fc602fd496b9d6066a47f27099f66e4e69e24212006679245b2244fba8",
+        "url": "https://api.worldbank.org/v2/sources/57/country/all/series/NY.GDP.PCAP.KD/time/YR2015/version/201711/data?format=json&per_page=400"
+      },
+      "2017_population": {
+        "archive_edition": "2017-11",
+        "file": "wdi-archive-2017-population.json",
+        "indicator": "SP.POP.TOTL",
+        "sha256": "099fbc16928a1b1a466f097c7be7834f48431034cf59f6149a833158747fbdc3",
+        "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SP.POP.TOTL/time/YR2015/version/201711/data?format=json&per_page=400"
+      }
+    }
+  },
+  "indicator_year_offset": -2,
+  "logistic_regression": {
+    "C": 1.0,
+    "class_weight": null,
+    "fit_intercept": true,
+    "max_iter": 1000,
+    "penalty": "l2",
+    "solver": "lbfgs",
+    "tol": 0.0001
+  },
+  "optional_download_errors": [],
+  "package_version": "0.3.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.16",
+  "random_forest": {
+    "max_depth": 5,
+    "min_samples_leaf": 20,
+    "n_estimators": 300,
+    "n_jobs": 1,
+    "random_state": 42
+  },
+  "source_sha256": "830b457c88130b0fca3161c7e9fb19315654ec7c7afa590cf61b84003ec7b27b",
+  "target_year_bounds": {
+    "train": [
+      1991,
+      2012
+    ],
+    "validation": [
+      2014,
+      2018
+    ]
+  },
+  "target_year_offset": 1,
+  "ucdp_lag_year_offset": -1,
+  "ucdp_sources": {
+    "armed_conflict": {
+      "archive": "ucdp-prio-acd-261-csv.zip",
+      "archive_sha256": "5f951743222964674a446e32a5a871077b29bd13349588d85fc59953d89c878a",
+      "csv_member": "UcdpPrioConflict_v26_1.csv",
+      "csv_sha256": "2aea044f1bcae7b050bb6c79fb796743e787edeed3b90e74e146cfc4e5b05447",
+      "first_observed_year": 1946,
+      "last_observed_year": 2025,
+      "license": "CC BY 4.0",
+      "rows": 2816,
+      "url": "https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-261-csv.zip",
+      "version": "26.1"
+    },
+    "roster": {
+      "archive": "organizedviolencecy-261-csv.zip",
+      "archive_sha256": "66910888f5653af42776d2debc1d72fe527559e7f7fc82e69b7c8771467f2d34",
+      "csv_member": "OrganizedViolenceCYDataSet26_1.csv",
+      "csv_sha256": "6948afa53af83fe06339c8392866ff57797741aaeda66bec7ba875e146615982",
+      "first_observed_year": 1989,
+      "last_observed_year": 2025,
+      "license": "CC BY 4.0",
+      "rows": 7132,
+      "url": "https://ucdp.uu.se/downloads/organizedviolencecy/organizedviolencecy-261-csv.zip",
+      "version": "26.1"
+    }
+  },
+  "vdem_download_last_modified": "2026-03-16"
+}
