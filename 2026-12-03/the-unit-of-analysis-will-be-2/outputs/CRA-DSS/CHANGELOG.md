@@ -2,6 +2,17 @@
 
 Record research design and implementation changes that could affect the dissertation. For each entry, include the decision, rationale, affected dissertation section and any prior outputs that need to be regenerated.
 
+## 0.4.0 · 2026-12-04
+
+| Decision | Rationale and dissertation impact |
+| --- | --- |
+| Fit XGBoost alongside the fixed Logistic Regression and Random Forest models on the verified Phase 2 matched panel. Retain the seven feature sets and the persistence and training-prevalence controls. | The Methods chapter should cite the original outcome, complete-case restriction, year offsets and validation years. The Phase 1 and 2 reference records remain valid. |
+| Select one grid configuration for all feature sets with three expanding 1991–2012 training folds and one-year buffers. Rank candidates by mean fold AP with Brier score and grid order as tie-breakers. | The Evaluation chapter should distinguish internal tuning folds from the original 2014–2018 validation block and the excluded 2020–2025 test block. |
+| Report AP, Brier score and fixed-bin reliability with support, mean probability and expected calibration error. | The Results chapter should treat the metrics as complementary and discuss sparse bins and complete-case coverage. |
+| Explain the full-feature XGBoost with tree-path-dependent TreeSHAP in log-odds and choose two validation examples by predicted probability rank. | The Explainability chapter should document the background distribution, additivity checks and limits on causal interpretation. The replication appendix should cite the input hashes, pinned XGBoost and SHAP versions, and vector figures. |
+
+The matched validation block contained 854 rows and 168 positives. With the full feature set, XGBoost scored 0.8663 AP and 0.0599 Brier, Logistic Regression scored 0.8358 and 0.0611, and Random Forest scored 0.8720 and 0.0597. Persistence scored 0.7110 and 0.0691. The Phase 2 comparison scores reproduced exactly, all 40 tests passed, and SHAP reconstructed the model probabilities within `2.67e-7` on the validation cohort. These scores reflect revised, fixed-vintage data and a known validation period. [Phase 3 reference run](docs/phase3.md#reference-run)
+
 ## 0.3.1 · 2026-12-04
 
 - Reverified the clean Phase 1 tree and its published reference files before running Phase 2. Git bundle delivery files are now ignored by the workspace.

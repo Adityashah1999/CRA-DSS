@@ -1,0 +1,17 @@
+{
+  "feature_group": "ucdp_plus_combined",
+  "feature_order": [
+    "lag_activity",
+    "log_gdp_per_capita",
+    "log_population",
+    "v2x_polyarchy",
+    "v2x_jucon"
+  ],
+  "feature_perturbation": "tree_path_dependent",
+  "margin_absolute_tolerance": 1e-05,
+  "max_margin_absolute_error": 2.0526349544525146e-06,
+  "max_probability_absolute_error": 2.6622903304129863e-07,
+  "model_output": "raw log-odds",
+  "probability_absolute_tolerance": 1e-06,
+  "rows": 854
+}

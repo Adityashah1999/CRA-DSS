@@ -1,0 +1,207 @@
+{
+  "controls": {
+    "persistence": {
+      "average_precision": 0.7109648048654799,
+      "brier_score": 0.06908665105386416,
+      "expected_calibration_error": 0.06908665105386418,
+      "mean_probability": 0.1791569086651054,
+      "mean_probability_minus_prevalence": -0.01756440281030444
+    },
+    "training_prevalence": {
+      "average_precision": 0.19672131147540983,
+      "brier_score": 0.15886764950018026,
+      "expected_calibration_error": 0.02907941562988889,
+      "mean_probability": 0.1676418958455237,
+      "mean_probability_minus_prevalence": -0.02907941562988614
+    }
+  },
+  "eligible_rows": {
+    "train": 4186,
+    "validation": 980
+  },
+  "models": {
+    "combined": {
+      "logistic_regression": {
+        "average_precision": 0.579805944294043,
+        "brier_score": 0.11376689667916658,
+        "expected_calibration_error": 0.06865205510297778,
+        "mean_probability": 0.15953497199345512,
+        "mean_probability_minus_prevalence": -0.03718633948195471
+      },
+      "random_forest": {
+        "average_precision": 0.6377849335821751,
+        "brier_score": 0.10410891938114594,
+        "expected_calibration_error": 0.06728818300593771,
+        "mean_probability": 0.16107944984568098,
+        "mean_probability_minus_prevalence": -0.03564186162972885
+      },
+      "xgboost": {
+        "average_precision": 0.6663614941697719,
+        "brier_score": 0.10409800715523203,
+        "expected_calibration_error": 0.06783913074942433,
+        "mean_probability": 0.1661346347716831,
+        "mean_probability_minus_prevalence": -0.030586676703726723
+      }
+    },
+    "political_only": {
+      "logistic_regression": {
+        "average_precision": 0.29867560279496547,
+        "brier_score": 0.1483876913578864,
+        "expected_calibration_error": 0.08108591619678665,
+        "mean_probability": 0.1565315904850466,
+        "mean_probability_minus_prevalence": -0.04018972099036322
+      },
+      "random_forest": {
+        "average_precision": 0.33611350501213155,
+        "brier_score": 0.14230888833225402,
+        "expected_calibration_error": 0.050113479920967416,
+        "mean_probability": 0.1635532111166956,
+        "mean_probability_minus_prevalence": -0.03316810035871423
+      },
+      "xgboost": {
+        "average_precision": 0.3499375252497466,
+        "brier_score": 0.14181554057933482,
+        "expected_calibration_error": 0.04989504411083753,
+        "mean_probability": 0.16554604763867425,
+        "mean_probability_minus_prevalence": -0.03117526383673558
+      }
+    },
+    "socioeconomic_only": {
+      "logistic_regression": {
+        "average_precision": 0.5568044207626525,
+        "brier_score": 0.11770361192944172,
+        "expected_calibration_error": 0.06592464823376494,
+        "mean_probability": 0.16046565860219544,
+        "mean_probability_minus_prevalence": -0.03625565287321439
+      },
+      "random_forest": {
+        "average_precision": 0.5518532188418342,
+        "brier_score": 0.11485094319562222,
+        "expected_calibration_error": 0.05761720439102158,
+        "mean_probability": 0.15231308990355302,
+        "mean_probability_minus_prevalence": -0.04440822157185681
+      },
+      "xgboost": {
+        "average_precision": 0.5646392769039968,
+        "brier_score": 0.11553090566393928,
+        "expected_calibration_error": 0.051416688583424845,
+        "mean_probability": 0.15455525700849168,
+        "mean_probability_minus_prevalence": -0.04216605446691815
+      }
+    },
+    "ucdp": {
+      "logistic_regression": {
+        "average_precision": 0.7109648048654799,
+        "brier_score": 0.06528306086327301,
+        "expected_calibration_error": 0.026927672937215052,
+        "mean_probability": 0.1697936385381946,
+        "mean_probability_minus_prevalence": -0.026927672937215236
+      },
+      "random_forest": {
+        "average_precision": 0.7109648048654799,
+        "brier_score": 0.06508455752440435,
+        "expected_calibration_error": 0.027141268646814303,
+        "mean_probability": 0.16958004282859496,
+        "mean_probability_minus_prevalence": -0.027141268646814876
+      },
+      "xgboost": {
+        "average_precision": 0.7109648048654799,
+        "brier_score": 0.06615816102243043,
+        "expected_calibration_error": 0.026745973434081114,
+        "mean_probability": 0.16997533804132872,
+        "mean_probability_minus_prevalence": -0.02674597343408111
+      }
+    },
+    "ucdp_plus_combined": {
+      "logistic_regression": {
+        "average_precision": 0.8358184102691784,
+        "brier_score": 0.06110605549229959,
+        "expected_calibration_error": 0.03183627056457983,
+        "mean_probability": 0.1708468334850397,
+        "mean_probability_minus_prevalence": -0.025874477990370126
+      },
+      "random_forest": {
+        "average_precision": 0.8719673647864744,
+        "brier_score": 0.059707364427498105,
+        "expected_calibration_error": 0.04277033257090185,
+        "mean_probability": 0.1693383687153604,
+        "mean_probability_minus_prevalence": -0.027382942760049434
+      },
+      "xgboost": {
+        "average_precision": 0.8663272586053516,
+        "brier_score": 0.0598807318462226,
+        "expected_calibration_error": 0.03266493154283988,
+        "mean_probability": 0.17058144822123458,
+        "mean_probability_minus_prevalence": -0.02613986325417525
+      }
+    },
+    "ucdp_plus_political": {
+      "logistic_regression": {
+        "average_precision": 0.7764469403451321,
+        "brier_score": 0.06522758462044496,
+        "expected_calibration_error": 0.029167545452323404,
+        "mean_probability": 0.1675537660230865,
+        "mean_probability_minus_prevalence": -0.029167545452323335
+      },
+      "random_forest": {
+        "average_precision": 0.7941202236893127,
+        "brier_score": 0.06952065700594488,
+        "expected_calibration_error": 0.040194724278950586,
+        "mean_probability": 0.16384201577501778,
+        "mean_probability_minus_prevalence": -0.03287929570039205
+      },
+      "xgboost": {
+        "average_precision": 0.7879127639529682,
+        "brier_score": 0.06711482281247909,
+        "expected_calibration_error": 0.03126640417842103,
+        "mean_probability": 0.1654549072969888,
+        "mean_probability_minus_prevalence": -0.031266404178421026
+      }
+    },
+    "ucdp_plus_socioeconomic": {
+      "logistic_regression": {
+        "average_precision": 0.8318168431443227,
+        "brier_score": 0.06141287327612284,
+        "expected_calibration_error": 0.03129514772627615,
+        "mean_probability": 0.17054311450470952,
+        "mean_probability_minus_prevalence": -0.026178196970700313
+      },
+      "random_forest": {
+        "average_precision": 0.8473539503783171,
+        "brier_score": 0.060769304947677745,
+        "expected_calibration_error": 0.03840402197650354,
+        "mean_probability": 0.16741687188761295,
+        "mean_probability_minus_prevalence": -0.029304439587796882
+      },
+      "xgboost": {
+        "average_precision": 0.84272086534352,
+        "brier_score": 0.05994724990898064,
+        "expected_calibration_error": 0.02678241827296184,
+        "mean_probability": 0.17052042945473514,
+        "mean_probability_minus_prevalence": -0.026200882020674693
+      }
+    }
+  },
+  "train": {
+    "negatives": 2845,
+    "positives": 573,
+    "prevalence": 0.1676418958455237,
+    "rows": 3418
+  },
+  "validation": {
+    "negatives": 686,
+    "positives": 168,
+    "prevalence": 0.19672131147540983,
+    "rows": 854
+  },
+  "xgboost_selection": {
+    "feature_group": "ucdp_plus_combined",
+    "mean_fold_average_precision": 0.7755748000961007,
+    "mean_fold_brier_score": 0.05785423001413433,
+    "parameters": {
+      "learning_rate": 0.03,
+      "max_depth": 3,
+      "n_estimators": 100
+    }
+  }
+}

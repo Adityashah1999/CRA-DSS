@@ -21,7 +21,7 @@ The [Phase 2 reference run](phase2.md#reference-run) completes the fixed-vintage
 
 ## Phase 3 · Compare models and explain predictions
 
-After the Logistic Regression pipeline and feature timing are stable, compare XGBoost on the same cohort and chronological protocol. Select any tuning settings within pre-test years. Record ranking and probability metrics on the held-out split. Document coefficient summaries for Logistic Regression and use SHAP to describe how XGBoost inputs contributed to predictions.
+The [Phase 3 reference run](phase3.md#reference-run) compares XGBoost with the Phase 2 learners and historical persistence on the same matched cohort. Tuning uses expanding folds entirely within the original training years. The original validation block supplies the ranking and probability metrics, reliability diagnostics and global and local SHAP summaries.
 
 ## Phase 4 · Build the Streamlit interface
 

@@ -1,0 +1,6 @@
+feature,mean_abs_shap_log_odds
+lag_activity,1.4788661229945457
+log_population,0.44629926600851189
+log_gdp_per_capita,0.37097400139752268
+v2x_polyarchy,0.1750361554655061
+v2x_jucon,0.06831813324815364

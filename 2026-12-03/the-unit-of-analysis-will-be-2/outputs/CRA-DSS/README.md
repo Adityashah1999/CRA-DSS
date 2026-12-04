@@ -2,13 +2,14 @@
 
 Conflict Risk Assessment and Decision Support System is an MSc Data Science research prototype. The initial objective is to estimate the probability of state-based armed conflict in the next calendar year for each eligible country-year.
 
-Phase 1 uses Pandas to construct and audit the pinned UCDP panel and scikit-learn to fit and score the Logistic Regression baseline. XGBoost, SHAP and Streamlit belong to later phases.
+Phase 1 constructs the pinned UCDP panel and fits the Logistic Regression baseline. Phase 2 adds World Bank and V-Dem indicators and a Random Forest comparison. Phase 3 compares XGBoost on the same matched observations and reports calibration and SHAP explanations.
 
 ## Research documents
 
 - [Data availability and feasibility](docs/data-feasibility.md) covers UCDP, World Bank, V-Dem, ACLED and GDELT.
 - [Logistic Regression baseline protocol](docs/baseline.md) defines the population, target, feature, split and evaluation.
 - [Phase 2 protocol and results](docs/phase2.md) documents the World Bank and V-Dem joins, chronological validation and publication audit.
+- [Phase 3 protocol and results](docs/phase3.md) documents training-only tuning, matched model comparisons, calibration and SHAP.
 - [Development plan](docs/development-plan.md) gives the work sequence and acceptance criteria.
 - [Changelog](CHANGELOG.md) records design decisions that affect the dissertation.
 
@@ -25,18 +26,19 @@ CRA-DSS/
     data/               Dataset access, mapping and panel construction
     features/           Feature timing and validation
     models/             Estimator fitting and prediction
-    evaluation/         Temporal splitting and metrics
-    explainability/     Coefficients and later SHAP explanations
+    evaluation/         Temporal splitting, metrics and scientific figures
+    explainability/     XGBoost SHAP explanations
     dashboard/          Later Streamlit interface
   tests/                Standard-library unit tests
   requirements-baseline.txt
+  requirements-phase3.txt
   requirements.txt
   pyproject.toml
 ~~~
 
 ## Set up and test
 
-Use Python 3.12. From the project directory on Windows PowerShell, create an environment, install the baseline dependencies and the package, and run its unit tests. The tests use small fixtures and run independently of the provider archives.
+Use Python 3.12. From the project directory on Windows PowerShell, create an environment, install the baseline dependencies and the package, and run its unit tests. The tests use small fixtures and run independently of the provider archives. Install the Phase 3 dependencies to run the XGBoost and SHAP tests.
 
 ~~~powershell
 py -3.12 -m venv .venv
@@ -55,8 +57,6 @@ Place the two original UCDP v26.1 ZIPs linked in the [baseline protocol](docs/ba
 ~~~
 
 Use `--through audit` for schema, mapping and cohort checks without fitting. Use `--raw-dir` if the archives live elsewhere. Read `run-status.json` first. A completed test-stage run includes the country-year panel, model coefficients and three sets of held-out probabilities, with average precision and Brier score in `metrics.json`. [Output definitions](docs/baseline.md#reproduction-record)
-
-`requirements.txt` includes the later-phase stack.
 
 ## Phase 1 reference results
 
@@ -84,9 +84,35 @@ All models used the same 3,418 training rows from target years 1991–2012 and 8
 
 | Features | Logistic AP | Logistic Brier | Forest AP | Forest Brier |
 | --- | ---: | ---: | ---: | ---: |
-+| UCDP only | 0.7110 | 0.0653 | 0.7110 | 0.0651 |
+| UCDP only | 0.7110 | 0.0653 | 0.7110 | 0.0651 |
 | UCDP + socioeconomic | 0.8318 | 0.0614 | 0.8474 | 0.0608 |
 | UCDP + political | 0.7764 | 0.0652 | 0.7941 | 0.0695 |
 | UCDP + both | 0.8358 | 0.0611 | 0.8720 | 0.0597 |
 
 The complete-case restriction excluded 126 of 980 eligible validation rows. The selected World Bank and V-Dem releases postdate the forecast origins, so these results measure retrospective validation. The World Bank publication audit verified three archive editions, with November 2013 and 2015 still unchecked. Phase 2 excludes the previously examined 2020–2025 test block. [Full metrics](docs/phase2-reference/metrics.json) · [Coverage audit](docs/phase2-reference/availability-by-year.csv)
+
+## Run Phase 3
+
+Pass an existing completed Phase 2 run directory containing `feature-panel.csv`, `manifest.json` and `run-status.json`. The example uses a fresh Phase 2 audit built from the locally pinned inputs. To repeat the reference scores, use the exact input vintages and environment recorded in the Phase 3 manifest.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-phase3.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m cra_dss.phase2 --audit-only --output-dir artifacts/phase2-for-phase3
+.\.venv\Scripts\python.exe -m cra_dss.phase3 --phase2-run artifacts/phase2-for-phase3 --output-dir artifacts/phase3-validation
+~~~
+
+For the reference environment, use `docs/phase3-reference/requirements-resolved.txt` in a fresh environment with the Python version in the manifest. The local run directory includes per-row predictions and SHAP contributions, aggregate scores and calibration bins, and figures in SVG and 300 dpi PNG. [Manifest](docs/phase3-reference/manifest.json) · [Recorded dependencies](docs/phase3-reference/requirements-resolved.txt)
+
+### Phase 3 validation results
+
+All three learners used 3,418 matched training rows (573 positives, target years 1991–2012) and 854 matched validation rows (168 positives, 2014–2018). Chronological folds within training selected the XGBoost settings. The validation block was used for evaluation, and the previously examined test block was excluded.
+
+| Forecast | Average Precision | Brier score | Calibration error (ECE) |
+| --- | ---: | ---: | ---: |
+| Logistic Regression, UCDP + both indicator groups | 0.8358 | 0.0611 | 0.0318 |
+| Random Forest, UCDP + both indicator groups | 0.8720 | 0.0597 | 0.0428 |
+| XGBoost, UCDP + both indicator groups | 0.8663 | 0.0599 | 0.0327 |
+| Historical persistence | 0.7110 | 0.0691 | 0.0691 |
+
+The full-feature XGBoost averaged 0.1706 predicted probability against 0.1967 observed prevalence. Historical conflict activity had the largest mean absolute SHAP contribution. The scores and explanations describe a fixed-vintage retrospective experiment using revised data, with 126 of 980 eligible validation rows excluded for missing external predictors. All 40 unit tests passed. [Seven feature-set comparisons and figures](docs/phase3.md#reference-run) · [Machine-readable metrics](docs/phase3-reference/metrics.json)
