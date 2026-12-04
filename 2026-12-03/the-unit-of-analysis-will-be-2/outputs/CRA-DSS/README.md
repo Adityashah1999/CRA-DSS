@@ -55,4 +55,10 @@ Place the two original UCDP v26.1 ZIPs linked in the [baseline protocol](docs/ba
 
 Use `--through audit` for schema, mapping and cohort checks without fitting. Use `--raw-dir` if the archives live elsewhere. Read `run-status.json` first. A completed test-stage run includes the country-year panel, model coefficients and three sets of held-out probabilities, with average precision and Brier score in `metrics.json`. [Output definitions](docs/baseline.md#reproduction-record)
 
-`requirements.txt` includes the later-phase stack. For a baseline rerun, install the recorded packages from the run's `requirements-resolved.txt` in a clean environment on the recorded platform. Source ZIPs, processed data and artifacts are ignored by Git.
+`requirements.txt` includes the later-phase stack.
+
+## Phase 1 reference results
+
+The reference run used target years 2020–2025 for the final test block. The repository includes the aggregate scores for all three forecasts, the input and code hashes, and the resolved Python package versions. [Metrics](docs/phase1-reference/metrics.json) · [Manifest](docs/phase1-reference/manifest.json) · [Recorded dependencies](docs/phase1-reference/requirements-resolved.txt)
+
+To reproduce the run, create a fresh environment using the Python version in the manifest and install the recorded dependencies with `pip install -r docs/phase1-reference/requirements-resolved.txt` before installing the project. Compare the resulting `metrics.json` with the reference. The project keeps the source ZIPs, country-year panels and per-row predictions in local Git-ignored paths.

@@ -11,6 +11,10 @@ Record research design and implementation changes that could affect the disserta
 | Report missing exact-year joins by reason, including state entry and exit, years beyond the release, and unresolved activity. Retain all origin rows in the full panel. | The Methods and Results chapters should describe cohort exclusions and reproduce their counts from the audit. |
 | Fit only the prescribed binary lag on the original training years and reuse that fit for the two holdouts. Score Logistic Regression, training prevalence and persistence on paired rows with AP and Brier score. | The Evaluation chapter should cite the chosen outcome, split windows and comparators. Interpret scores as a retrospective, fixed-vintage benchmark. |
 
+### Reference run verification · 2026-12-04
+
+Reran the full Phase 1 baseline on the pinned archives and passed all 24 unit tests. The fitted model, predictions and scores reproduced byte for byte. The aggregate metrics, archive hashes and resolved dependencies are versioned for the dissertation's Evaluation and Results chapters. [Reference results](README.md#phase-1-reference-results)
+
 ## 0.1.0 · 2026-12-03
 
 | Decision | Rationale and dissertation impact |
