@@ -6,7 +6,7 @@ Record research design and implementation changes that could affect the disserta
 
 | Decision | Rationale and dissertation impact |
 | --- | --- |
-| Added a read-only Community Cloud entrypoint and a pinned Python 3.12 runtime in the nested project. | The demonstration appendix can cite the GitHub entrypoint and setup steps. The original local research workflow remains available. |
+| Added a read-only Community Cloud entrypoint and a separate Python 3.12 runtime with Streamlit 1.54.0 and Pillow 12.3.0. | The demonstration appendix can cite the GitHub entrypoint and setup steps. The Streamlit version includes the fix for local Windows previews. The original research environment remains available. |
 | Published a verified display bundle with the saved Random Forest and XGBoost probabilities, exact XGBoost SHAP export, missing-input labels and UCDP outcome history. | The implementation appendix can report 854 scored and 126 unscored validation rows. The methodology and evaluation evidence still refer to the original Phase 1–5 outputs. |
 | Recorded original data vintages, upstream attribution and CC BY-SA 4.0 terms for the derived bundle. | The data appendix can document the scope of public distribution. The demonstration continues to use fixed-vintage retrospective data. |
 

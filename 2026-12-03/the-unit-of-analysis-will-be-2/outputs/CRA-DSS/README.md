@@ -151,7 +151,7 @@ To run the same read-only app locally from the **Git repository root**, install 
 CRA_DSS_PROJECT=2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS
 python -m pip install -r "$CRA_DSS_PROJECT/deploy/requirements.txt"
 PYTHONPATH="$CRA_DSS_PROJECT/src" python -m unittest discover -s "$CRA_DSS_PROJECT/tests" -p test_deployment.py
-python -m streamlit run "$CRA_DSS_PROJECT/deploy/streamlit_app.py"
+python -m streamlit run "$CRA_DSS_PROJECT/deploy/streamlit_app.py" --server.address 127.0.0.1
 ~~~
 
 The release app loads the checked-in bundle and verifies its SHA-256 manifest, cohort and XGBoost reconstruction on startup. The research run folders are needed only to regenerate the bundle. Run this command from the project directory in the Phase 3 environment with the project installed.
