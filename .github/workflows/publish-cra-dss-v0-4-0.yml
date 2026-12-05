@@ -1,0 +1,74 @@
+name: Publish CRA-DSS v0.4.0
+
+on:
+  push:
+    branches:
+      - publish-cra-dss-v0-4-0
+    paths:
+      - '.github/workflows/publish-cra-dss-v0-4-0.yml'
+
+permissions:
+  contents: write
+
+concurrency: cra-dss-v0-4-0-release
+
+jobs:
+  publish:
+    if: github.repository == 'Adityashah1999/CRA-DSS'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Publish the tested research revision
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_REPOSITORY: Adityashah1999/CRA-DSS
+          RELEASE_SHA: bea71282f5bb9c6b63bc7a0cff08fda0c28a8189
+          RELEASE_TAG: v0.4.0
+        run: |
+          set -euo pipefail
+          ancestor=$(gh api "repos/$RELEASE_REPOSITORY/compare/$RELEASE_SHA...main" --jq '.merge_base_commit.sha')
+          if [[ "$ancestor" != "$RELEASE_SHA" ]]; then
+            echo "The release revision is outside main history."
+            exit 1
+          fi
+
+          existing=$(gh api --paginate "repos/$RELEASE_REPOSITORY/releases" --jq ".[] | select(.tag_name == \"$RELEASE_TAG\") | {draft,prerelease,html_url}")
+          if [[ -n "$existing" ]]; then
+            tag_commit=$(gh api "repos/$RELEASE_REPOSITORY/commits/$RELEASE_TAG" --jq '.sha')
+            [[ "$tag_commit" == "$RELEASE_SHA" ]]
+            jq -e 'select(.draft == false and .prerelease == false) | .html_url' <<< "$existing"
+            exit 0
+          fi
+
+          tag_ref=$(gh api "repos/$RELEASE_REPOSITORY/git/matching-refs/tags/$RELEASE_TAG" --jq ".[] | select(.ref == \"refs/tags/$RELEASE_TAG\") | .ref")
+          if [[ -z "$tag_ref" ]]; then
+            gh api --method POST "repos/$RELEASE_REPOSITORY/git/refs" \
+              -f ref="refs/tags/$RELEASE_TAG" -f sha="$RELEASE_SHA" --silent
+          fi
+          tag_commit=$(gh api "repos/$RELEASE_REPOSITORY/commits/$RELEASE_TAG" --jq '.sha')
+          if [[ "$tag_commit" != "$RELEASE_SHA" ]]; then
+            echo "The release tag points to a different revision."
+            exit 1
+          fi
+
+          release_notes="$RUNNER_TEMP/cra-dss-release.md"
+          cat > "$release_notes" <<'CRA_DSS_RELEASE_NOTES'
+          CRA-DSS is an MSc Data Science research prototype for next-year state-based armed conflict occurrence at the country-year level. This release presents a fixed-vintage retrospective research demonstration for validation target years 2014–2018.
+
+          ## Research and dashboard
+
+          - Phase 1–5 source, chronological validation protocols, frozen results, calibration and SHAP figures, and the GDELT feasibility assessment. [Dissertation evidence register](https://github.com/Adityashah1999/CRA-DSS/blob/bea71282f5bb9c6b63bc7a0cff08fda0c28a8189/2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/docs/final-evidence-register.md)
+          - A Streamlit display bundle with 854 scored country-years and 126 unavailable cases. The country overview and map show Random Forest probabilities. The XGBoost tab explains XGBoost probabilities with 854 verified local SHAP explanations. [Dashboard methods](https://github.com/Adityashah1999/CRA-DSS/blob/bea71282f5bb9c6b63bc7a0cff08fda0c28a8189/2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/docs/phase4.md)
+          - The full-feature validation comparison reported Average Precision of 0.8720 and Brier score of 0.0597 for Random Forest, and 0.8663 and 0.0599 for XGBoost. Both paired uncertainty intervals include zero. The validation period informed development, and real-time performance remains unverified. [Frozen metrics](https://github.com/Adityashah1999/CRA-DSS/blob/bea71282f5bb9c6b63bc7a0cff08fda0c28a8189/2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/docs/phase3-reference/metrics.json) · [Uncertainty analysis](https://github.com/Adityashah1999/CRA-DSS/blob/bea71282f5bb9c6b63bc7a0cff08fda0c28a8189/2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/docs/phase5.md)
+
+          ## Reproduce the demonstration
+
+          Use repository `Adityashah1999/CRA-DSS`, branch `main`, and Python 3.12 in Streamlit Community Cloud. The main file path is `2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/deploy/streamlit_app.py`. The display bundle ships with the source archive. [Setup instructions](https://github.com/Adityashah1999/CRA-DSS/blob/bea71282f5bb9c6b63bc7a0cff08fda0c28a8189/2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/README.md#deploy-to-streamlit-community-cloud) · [Data attribution and CC BY-SA 4.0 terms](https://github.com/Adityashah1999/CRA-DSS/blob/bea71282f5bb9c6b63bc7a0cff08fda0c28a8189/2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/deploy/data-attribution.md)
+
+          The release pins the verified revision `bea71282f5bb9c6b63bc7a0cff08fda0c28a8189`. All 57 tests and the Ubuntu deployment check passed for that revision. [GitHub Actions verification](https://github.com/Adityashah1999/CRA-DSS/actions/runs/47504900424)
+          CRA_DSS_RELEASE_NOTES
+          gh release create "$RELEASE_TAG" --repo "$RELEASE_REPOSITORY" --verify-tag \
+            --title "CRA-DSS v0.4.0 — Final MSc research release" --notes-file "$release_notes" --latest
+          gh release view "$RELEASE_TAG" --repo "$RELEASE_REPOSITORY" \
+            --json url,isDraft,isPrerelease,tagName --jq 'select(.isDraft == false and .isPrerelease == false) | .url'
