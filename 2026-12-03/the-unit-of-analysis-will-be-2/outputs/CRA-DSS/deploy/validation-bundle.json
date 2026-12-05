@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "aa63656b6e7e5dd2913769bbeae8a252ab14368c2598999da3578a0f0ee84e07",
+  "data_license": "CC-BY-SA-4.0",
+  "members": {
+    "country-years.csv": "472fcd6f4ff4356dbdf68c55c84e2dd96cfc53f4e553a7b5bb5a8013f1147053",
+    "observed-outcomes.csv": "0e88bdb49f79c6859018872128180ea953d942379d2233bca4461781b75cf470",
+    "shap-values.csv": "905f4cbef336cfbc503f7227c0abfd5a88f5bf85c8e62049fe78a13f02b57dd4"
+  },
+  "schema_version": 1,
+  "source": {
+    "model_version": "Phase 3 v0.4.0",
+    "phase2_matched_cohort_sha256": "84ecef78135bf436d55a98a30bcd850fc8f7e502ccc2b6d6d6f9d7e744b96ff1",
+    "phase2_panel_sha256": "7a0e32a317002ca8133f0426d72b941208dfc0767df6ed17a202e7812bc8e6db",
+    "phase3_row_export_sha256": {
+      "shap-values.csv": "905f4cbef336cfbc503f7227c0abfd5a88f5bf85c8e62049fe78a13f02b57dd4",
+      "validation-predictions.csv": "cf32bb26c494921d1c31555547d70612154efb75811152698abe800b36d93125"
+    }
+  }
+}

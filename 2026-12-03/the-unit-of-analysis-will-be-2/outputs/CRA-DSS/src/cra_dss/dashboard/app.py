@@ -2,6 +2,7 @@
 
 import argparse
 from pathlib import Path
+from zipfile import BadZipFile
 
 import pandas as pd
 import streamlit as st
@@ -10,13 +11,14 @@ from cra_dss.dashboard.artifacts import (
     DOCS, FEATURE_GROUP_LABELS, FEATURE_LABELS, RF, Reference, ValidationRun,
     comparison_metrics, load_reference, load_validation, local_explanation, risk_band,
 )
+from cra_dss.dashboard.bundle import load_bundle
 from cra_dss.dashboard.charts import (
     global_shap_chart, local_shap_chart, map_chart, metric_chart, observed_history, probability_history,
 )
 from cra_dss.dashboard.review import show_review
 
 
-def _sidebar(reference: Reference, run: ValidationRun | None) -> tuple[int | None, int | None]:
+def _sidebar(reference: Reference, run: ValidationRun | None, *, deployed: bool) -> tuple[int | None, int | None]:
     with st.sidebar:
         st.header("CRA-DSS")
         st.caption("Conflict Risk Assessment and Decision Support System")
@@ -37,7 +39,7 @@ def _sidebar(reference: Reference, run: ValidationRun | None) -> tuple[int | Non
                 index=int(example["target_year"]) - first_year,
                 help="The end-of-year forecast origin is one calendar year earlier.", key="target_year",
             )
-        else:
+        elif not deployed:
             st.caption("Reference summary. Load local validation artifacts to select a country and year.")
 
         st.divider()
@@ -52,16 +54,28 @@ def _sidebar(reference: Reference, run: ValidationRun | None) -> tuple[int | Non
         st.markdown("#### Model version")
         st.write(reference.model_version)
         st.caption("Random Forest leads the full-feature validation comparison. TreeSHAP describes the XGBoost fit.")
+        if deployed:
+            with st.expander("Data sources and license"):
+                st.markdown(
+                    "Observed conflict and study coverage · [Uppsala Conflict Data Program](https://ucdp.uu.se/downloads/)\n\n"
+                    "Socioeconomic inputs · World Bank [GDP per capita](https://data.worldbank.org/indicator/NY.GDP.PCAP.KD)"
+                    " and [population](https://data.worldbank.org/indicator/SP.POP.TOTL)\n\n"
+                    "Governance inputs · [Coppedge et al., V-Dem v16](https://doi.org/10.23696/vdemds26)\n\n"
+                    "CRA-DSS derived data bundle · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
+                )
     return country_id, target_year
 
 
 def _show_country(reference: Reference, run: ValidationRun | None, country_id: int | None,
-                  target_year: int | None) -> None:
+                  target_year: int | None, *, deployed: bool) -> None:
     if run is None:
-        st.info(
-            "Country forecasts and the risk map require the local Phase 2 panel and Phase 3 "
-            "predictions. See Run Phase 4 in the project README for the launch command."
-        )
+        if deployed:
+            st.info("Country-year probabilities and the map are unavailable because the deployment bundle could not be verified.")
+        else:
+            st.info(
+                "Country forecasts and the risk map require the local Phase 2 panel and Phase 3 "
+                "predictions. See Run Phase 4 in the project README for the launch command."
+            )
         st.write("The Model validation and XGBoost SHAP tabs contain the verified reference summaries.")
         return
 
@@ -193,36 +207,48 @@ def _show_shap(reference: Reference, run: ValidationRun | None, country_id: int 
     st.caption("Correlated inputs may share attribution. Intervention effects require independent evidence.")
 
 
-def main() -> None:
-    st.set_page_config(page_title="CRA-DSS · Retrospective conflict risk", layout="wide", initial_sidebar_state="expanded")
+def _local_run(reference: Reference) -> ValidationRun | None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase2-run", type=Path, help="Completed Phase 2 run directory.")
     parser.add_argument("--phase3-run", type=Path, help="Completed Phase 3 validation run directory.")
     options = parser.parse_args()
-
-    st.badge("Fixed-vintage retrospective analysis", color="blue")
-    st.title("Country-year conflict risk assessment")
-    st.caption("Next-year state-based armed conflict occurrence · Validation targets 2014–2018 · Real-time performance unverified")
-    try:
-        reference = load_reference()
-    except (OSError, KeyError, ValueError):
-        st.error("The checked-in Phase 3 reference files could not be loaded. Open the app from the complete project checkout.")
-        return
-    run = None
     if options.phase2_run is not None and options.phase3_run is not None:
         try:
-            run = load_validation(options.phase2_run, options.phase3_run, reference)
+            return load_validation(options.phase2_run, options.phase3_run, reference)
         except FileNotFoundError as error:
             st.warning(f"A local run file is missing ({Path(error.filename).name}). Showing the reference summaries.")
         except (OSError, KeyError, ValueError) as error:
             st.warning(f"Country-year artifacts failed verification. {error}")
     elif options.phase2_run is not None or options.phase3_run is not None:
         st.warning("Supply both local run folders to enable country-year views.")
+    return None
 
-    country_id, target_year = _sidebar(reference, run)
+
+def main(*, deployment_bundle: Path | None = None) -> None:
+    st.set_page_config(page_title="CRA-DSS · Retrospective conflict risk", layout="wide", initial_sidebar_state="expanded")
+    deployed = deployment_bundle is not None
+    scope = "Fixed-vintage retrospective research demonstration" if deployed else "Fixed-vintage retrospective analysis"
+    st.badge(scope, color="blue")
+    st.title("Country-year conflict risk assessment")
+    availability = "No live forecasting" if deployed else "Real-time performance unverified"
+    st.caption(f"Next-year state-based armed conflict occurrence · Validation targets 2014–2018 · {availability}")
+    try:
+        reference = load_reference()
+    except (OSError, KeyError, ValueError):
+        st.error("The checked-in Phase 3 reference files could not be loaded. Open the app from the complete project checkout.")
+        return
+    if deployment_bundle is None:
+        run = _local_run(reference)
+    else:
+        try:
+            run = load_bundle(deployment_bundle, reference)
+        except (BadZipFile, OSError, KeyError, TypeError, ValueError):
+            run = None
+
+    country_id, target_year = _sidebar(reference, run, deployed=deployed)
     overview, models, explanations, review = st.tabs(["Country overview", "Model validation", "XGBoost SHAP", "Human review"])
     with overview:
-        _show_country(reference, run, country_id, target_year)
+        _show_country(reference, run, country_id, target_year, deployed=deployed)
     with models:
         _show_validation(reference)
     with explanations:

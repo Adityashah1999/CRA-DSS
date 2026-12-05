@@ -1,0 +1,50 @@
+name: CRA-DSS Community Cloud check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cra-dss-cloud.yml'
+      - '.streamlit/config.toml'
+      - '2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/deploy/**'
+      - '2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/src/cra_dss/dashboard/**'
+      - '2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/tests/test_deployment.py'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CRA_DSS_PROJECT: 2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install and exercise the hosted dashboard
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/cra-dss-venv"
+          runtime="$RUNNER_TEMP/cra-dss-venv/bin/python"
+          "$runtime" -m pip install --only-binary=:all: -r "$CRA_DSS_PROJECT/deploy/requirements.txt"
+          "$runtime" -m pip check
+          PYTHONPATH="$CRA_DSS_PROJECT/src" "$runtime" -m unittest discover -v -s "$CRA_DSS_PROJECT/tests" -p test_deployment.py
+          "$runtime" -m streamlit run "$CRA_DSS_PROJECT/deploy/streamlit_app.py" \
+            --server.headless true --server.address 127.0.0.1 > "$RUNNER_TEMP/streamlit.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8501/_stcore/health | grep -qx ok; then
+              echo "Streamlit health endpoint returned ok"
+              exit 0
+            fi
+            kill -0 "$server" 2>/dev/null || break
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/streamlit.log"
+          exit 1

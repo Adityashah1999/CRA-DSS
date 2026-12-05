@@ -25,6 +25,9 @@ FEATURE_LABELS = {
     "v2x_polyarchy": "Electoral democracy",
     "v2x_jucon": "Judicial constraints",
 }
+SHAP_COLUMNS = [
+    *PREDICTION_KEYS, "predicted_probability", "base_log_odds", "prediction_log_odds", *FEATURE_LABELS,
+]
 FEATURE_GROUP_LABELS = {
     PRIMARY_GROUP: "UCDP + socioeconomic + governance",
     "ucdp": "UCDP only",
@@ -109,9 +112,13 @@ def _require_probabilities(values: pd.DataFrame) -> None:
 
 
 def _local_shap(folder: Path, reference: Reference, predictions: pd.DataFrame) -> pd.DataFrame:
-    columns = [*PREDICTION_KEYS, "predicted_probability", "base_log_odds", "prediction_log_odds",
-               *FEATURE_LABELS]
-    local = _verified_csv(folder, "shap-values.csv", reference, columns)
+    local = _verified_csv(folder, "shap-values.csv", reference, SHAP_COLUMNS)
+    require_xgboost_explanation(local, reference, predictions)
+    return local
+
+
+def require_xgboost_explanation(local: pd.DataFrame, reference: Reference, predictions: pd.DataFrame) -> None:
+    """Verify attribution, ordered validation keys and the Phase 3 reconstruction."""
     _require_aligned(local, predictions)
     if not np.array_equal(local["predicted_probability"], predictions[XGB]):
         raise ValueError("The explanation probabilities differ from the saved XGBoost predictions.")
@@ -122,7 +129,6 @@ def _local_shap(folder: Path, reference: Reference, predictions: pd.DataFrame) -
         and np.allclose(expit(margin), predictions[XGB], atol=checks["probability_absolute_tolerance"], rtol=0)
     ):
         raise ValueError("The saved contributions do not reconstruct the XGBoost probabilities.")
-    return local
 
 
 def load_validation(phase2_run: Path, phase3_run: Path, reference: Reference) -> ValidationRun:

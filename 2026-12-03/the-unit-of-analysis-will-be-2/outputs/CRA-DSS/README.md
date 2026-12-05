@@ -23,6 +23,7 @@ CRA-DSS/
     raw/                Local provider archives
     processed/          Reserved for later shared data products
   artifacts/            Local run directories with panels, audits and scores
+  deploy/               Community Cloud entrypoint, dependencies and verified display bundle
   docs/                 Feasibility, protocol and development plan
   src/cra_dss/
     data/               Dataset access, mapping and panel construction
@@ -134,6 +135,30 @@ From the project directory, install the dashboard dependencies and the project i
 Launch without the two run arguments to browse the published validation comparison, global XGBoost SHAP summary and two local examples. For country selection, the probability map and country trends, use the pinned runs or replay them in the Phase 3 reference environment. Keep that replay environment separate if its resolved dependencies conflict with Streamlit. Use `requirements.txt` for the full unit suite.
 
 The country overview uses full-feature Random Forest probabilities. The XGBoost SHAP tab shows XGBoost's own probability and contributions. The dashboard labels the data vintage, flags unavailable country-year estimates, and offers cited discussion prompts after a human-review acknowledgment. [Dashboard methods and screenshots](docs/phase4.md)
+
+## Deploy to Streamlit Community Cloud
+
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) and connect GitHub with access to `Adityashah1999/Codex`.
+2. Choose **Create app**, select `Adityashah1999/Codex` and branch `main`, and set the main file path to `2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/deploy/streamlit_app.py`.
+3. Select **Python 3.12** in **Advanced settings**, leave secrets empty, and choose **Deploy**. The installed dependencies come from `deploy/requirements.txt` beside the entrypoint. Community Cloud runs from the Git root and reads the root `.streamlit/config.toml`. [Community Cloud deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) · [File organization](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization)
+4. Open the app and confirm that Ethiopia, target year 2016, displays **78.76%** in the Random Forest overview and **77.48%** in the XGBoost SHAP tab. Select Bahamas for 2016 to verify the unavailable state, then check that the **Human review** tab requires acknowledgment. [Demonstration checklist](docs/demonstration-checklist.md)
+
+The hosted demonstration uses all 854 scored validation country-years, 126 eligible rows with unavailable predictions, and 5,166 historical outcome rows. The map retains its original geographic coverage and the country selector includes cases outside the map geometry. The fixed-vintage bundle covers the 2014–2018 validation targets. It comes with provider attribution and ShareAlike terms. [Publication scope and attribution](deploy/data-attribution.md)
+
+To run the same read-only app locally from the **Git repository root**, install the deployment requirements in a fresh Python 3.12 environment and launch the entrypoint.
+
+~~~bash
+CRA_DSS_PROJECT=2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS
+python -m pip install -r "$CRA_DSS_PROJECT/deploy/requirements.txt"
+PYTHONPATH="$CRA_DSS_PROJECT/src" python -m unittest discover -s "$CRA_DSS_PROJECT/tests" -p test_deployment.py
+python -m streamlit run "$CRA_DSS_PROJECT/deploy/streamlit_app.py"
+~~~
+
+The release app loads the checked-in bundle and verifies its SHA-256 manifest, cohort and XGBoost reconstruction on startup. The research run folders are needed only to regenerate the bundle. Run this command from the project directory in the Phase 3 environment with the project installed.
+
+~~~bash
+python -m cra_dss.dashboard.bundle --phase2-run artifacts/phase2-for-phase3 --phase3-run artifacts/phase3-validation --output-dir artifacts/community-cloud-bundle
+~~~
 
 ## Phase 5 dissertation evidence
 

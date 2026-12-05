@@ -2,6 +2,14 @@
 
 Record research design and implementation changes that could affect the dissertation. For each entry, include the decision, rationale, affected dissertation section and any prior outputs that need to be regenerated.
 
+## Community Cloud deployment · 2026-12-04
+
+| Decision | Rationale and dissertation impact |
+| --- | --- |
+| Added a read-only Community Cloud entrypoint and a pinned Python 3.12 runtime in the nested project. | The demonstration appendix can cite the GitHub entrypoint and setup steps. The original local research workflow remains available. |
+| Published a verified display bundle with the saved Random Forest and XGBoost probabilities, exact XGBoost SHAP export, missing-input labels and UCDP outcome history. | The implementation appendix can report 854 scored and 126 unscored validation rows. The methodology and evaluation evidence still refer to the original Phase 1–5 outputs. |
+| Recorded original data vintages, upstream attribution and CC BY-SA 4.0 terms for the derived bundle. | The data appendix can document the scope of public distribution. The demonstration continues to use fixed-vintage retrospective data. |
+
 ## Phase 5 · 2026-12-04
 
 | Decision | Rationale and dissertation impact |
