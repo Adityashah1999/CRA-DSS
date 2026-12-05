@@ -2,6 +2,12 @@
 
 Record research design and implementation changes that could affect the dissertation. For each entry, include the decision, rationale, affected dissertation section and any prior outputs that need to be regenerated.
 
+## Dashboard responsiveness · 2026-12-05
+
+| Decision | Rationale and dissertation impact |
+| --- | --- |
+| Attached geometry after composing the map and limited model-filter and acknowledgment updates to their own panels. | The demonstration appendix can describe faster interaction with the same country-year outputs and SHAP values. |
+
 ## Community Cloud deployment · 2026-12-04
 
 | Decision | Rationale and dissertation impact |

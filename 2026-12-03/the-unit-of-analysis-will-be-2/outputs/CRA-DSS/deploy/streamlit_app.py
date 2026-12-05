@@ -4,7 +4,9 @@ from pathlib import Path
 import sys
 
 DEPLOY_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(DEPLOY_DIR.parent / "src"))
+PROJECT_SOURCE = str(DEPLOY_DIR.parent / "src")
+if PROJECT_SOURCE not in sys.path:
+    sys.path.insert(0, PROJECT_SOURCE)
 
 from cra_dss.dashboard.app import main
 

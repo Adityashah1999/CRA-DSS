@@ -9,6 +9,7 @@ PATHWAYS = (
 MEDIATION = "https://peacemaker.un.org/en/documents/united-nations-guidance-effective-mediation"
 
 
+@st.fragment
 def show_review(country_id: int | None, target_year: int | None) -> None:
     st.subheader("Human review")
     st.write(

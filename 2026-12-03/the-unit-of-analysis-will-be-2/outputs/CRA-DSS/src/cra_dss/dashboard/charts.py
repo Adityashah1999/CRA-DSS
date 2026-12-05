@@ -46,7 +46,7 @@ def map_chart(yearly: pd.DataFrame, selected_id: int) -> tuple[alt.LayerChart, i
             polygons.append({**feature, "properties": props})
 
     scale = alt.Scale(domain=list(RISK_BANDS), range=list(RISK_COLORS))
-    polygon_layer = alt.Chart(alt.Data(values=polygons)).mark_geoshape().encode(
+    polygon_layer = alt.Chart().mark_geoshape().encode(
         color=alt.Color("properties.band:N", scale=scale, legend=None),
         stroke=alt.condition("datum.properties.selected", alt.value(INK), alt.value("#FFFFFF")),
         strokeWidth=alt.condition("datum.properties.selected", alt.value(1.5), alt.value(0.55)),
@@ -70,7 +70,10 @@ def map_chart(yearly: pd.DataFrame, selected_id: int) -> tuple[alt.LayerChart, i
     chart = (polygon_layer + point_layer).project(type="equalEarth").properties(
         height=315, description="World map of retrospective Random Forest probability categories",
     )
-    return _style(chart), scored
+    # Altair copies chart data during composition. Attach the geometry after styling the map.
+    chart = _style(chart)
+    chart.layer[0].data = alt.Data(values=polygons)
+    return chart, scored
 
 
 def probability_history(rows: pd.DataFrame, years: list[int], selected_year: int):

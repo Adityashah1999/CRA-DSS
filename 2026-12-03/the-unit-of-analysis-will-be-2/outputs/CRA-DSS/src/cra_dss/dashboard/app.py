@@ -136,6 +136,7 @@ def _show_country(reference: Reference, run: ValidationRun | None, country_id: i
         st.caption("Red · Conflict recorded   |   Teal · No conflict recorded   |   Grey · No study row")
 
 
+@st.fragment
 def _show_validation(reference: Reference) -> None:
     st.subheader("Matched chronological validation")
     val = reference.metrics["validation"]
