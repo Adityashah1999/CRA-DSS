@@ -14,5 +14,8 @@ secondaryBackgroundColor = "#FFFFFF"
 [client]
 toolbarMode = "minimal"
 
+[server]
+enableWebsocketCompression = true
+
 [browser]
 gatherUsageStats = false

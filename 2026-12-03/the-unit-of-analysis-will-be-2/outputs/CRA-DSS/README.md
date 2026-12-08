@@ -140,12 +140,24 @@ The country overview uses full-feature Random Forest probabilities. The XGBoost 
 
 ## Deploy to Streamlit Community Cloud
 
-1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) and connect GitHub with access to `Adityashah1999/Codex`.
-2. Choose **Create app**, select `Adityashah1999/Codex` and branch `main`, and set the main file path to `2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/deploy/streamlit_app.py`.
-3. Select **Python 3.12** in **Advanced settings**, leave secrets empty, and choose **Deploy**. The installed dependencies come from `deploy/requirements.txt` beside the entrypoint. Community Cloud runs from the Git root and reads the root `.streamlit/config.toml`. [Community Cloud deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) · [File organization](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization)
-4. Open the app and confirm that Ethiopia, target year 2016, displays **78.76%** in the Random Forest overview and **77.48%** in the XGBoost SHAP tab. Select Bahamas for 2016 to verify the unavailable state, then check that the **Human review** tab requires acknowledgment. [Demonstration checklist](docs/demonstration-checklist.md)
+Deploy the five-tab app from the Phase 6 feature branch. The 2027 estimates are provisional and the four historical tabs retain the fixed-vintage 2014–2018 evidence.
 
-The hosted demonstration uses all 854 scored validation country-years, 126 eligible rows with unavailable predictions, and 5,166 historical outcome rows. The map retains its original geographic coverage and the country selector includes cases outside the map geometry. The fixed-vintage bundle covers the 2014–2018 validation targets. It comes with provider attribution and ShareAlike terms. [Publication scope and attribution](deploy/data-attribution.md)
+| Setting | Value |
+| --- | --- |
+| Repository | `Adityashah1999/CRA-DSS` |
+| Branch | `feature/prospective-2027` |
+| Main file path | `2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/deploy/prospective_app.py` |
+| Python version | `3.12` |
+| Dependencies, detected automatically | `2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/deploy/requirements.txt` |
+| Suggested app subdomain, subject to availability | `cra-dss-2027` |
+| Secrets | Leave empty |
+
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with access to the GitHub repository. Choose **Create app**, then **Yup, I have an app**.
+2. Enter the repository, branch, main file path and subdomain. Open **Advanced settings**, select **Python 3.12**, leave secrets empty and save. Choose **Deploy**. Community Cloud runs from the Git root and reads its `.streamlit/config.toml`. [Deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) · [File organization](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization)
+3. Open the assigned public URL in a signed-out browser. For Ethiopia’s historical 2016 target, check **78.76%** in **Country overview** and **77.48%** in **XGBoost SHAP**. Open **Model validation**, then confirm that **Human review** gates its prompts behind an acknowledgment. [Historical demonstration checklist](docs/demonstration-checklist.md)
+4. Open **2027 Experimental Forecast** and verify the provisional label. Select Ethiopia to check the probability, bootstrap range and Random Forest attribution. Select Bahamas to check the unavailable state. Confirm the interactive map and that **Download forecast CSV** returns the 196-country file. [Forecast methods and coverage](docs/phase6.md)
+
+The dashboard verifies the checked-in historical and forecast bundles and reads their saved predictions and explanations. It uses 854 scored historical validation country-years, 126 unavailable historical rows and 5,166 historical outcome rows. The 2027 forecast covers 196 eligible countries, with 168 estimates and 28 unavailable cases. The 2027 map represents 166 scored countries using the included Natural Earth geometry. The selector and CSV include all 196. The dashboard needs no provider downloads, local run folders or estimator loading. [Historical publication scope and attribution](deploy/data-attribution.md) · [Phase 6 attribution and licence](docs/phase6.md#forecast-coverage-and-released-results)
 
 To run the same read-only app locally from the **Git repository root**, install the deployment requirements in a fresh Python 3.12 environment and launch the entrypoint.
 
@@ -153,10 +165,11 @@ To run the same read-only app locally from the **Git repository root**, install 
 CRA_DSS_PROJECT=2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS
 python -m pip install -r "$CRA_DSS_PROJECT/deploy/requirements.txt"
 PYTHONPATH="$CRA_DSS_PROJECT/src" python -m unittest discover -s "$CRA_DSS_PROJECT/tests" -p test_deployment.py
-python -m streamlit run "$CRA_DSS_PROJECT/deploy/streamlit_app.py" --server.address 127.0.0.1
+PYTHONPATH="$CRA_DSS_PROJECT/src" python -m unittest discover -s "$CRA_DSS_PROJECT/tests" -p test_phase6_dashboard.py
+python -m streamlit run "$CRA_DSS_PROJECT/deploy/prospective_app.py" --server.address 127.0.0.1
 ~~~
 
-The release app loads the checked-in bundle and verifies its SHA-256 manifest, cohort and XGBoost reconstruction on startup. The research run folders are needed only to regenerate the bundle. Run this command from the project directory in the Phase 3 environment with the project installed.
+To regenerate the historical bundle, run this command from the project directory in the Phase 3 environment with the project installed.
 
 ~~~bash
 python -m cra_dss.dashboard.bundle --phase2-run artifacts/phase2-for-phase3 --phase3-run artifacts/phase3-validation --output-dir artifacts/community-cloud-bundle
