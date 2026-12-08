@@ -1,0 +1,271 @@
+{
+  "as_of": "2026-12-08",
+  "coverage": {
+    "availability_by_predictor": {
+      "lag_activity": {
+        "observed": 196
+      },
+      "log_gdp_per_capita": {
+        "observed": 187,
+        "provider_value_missing": 7,
+        "unmapped": 2
+      },
+      "log_population": {
+        "observed": 194,
+        "unmapped": 2
+      },
+      "v2x_jucon": {
+        "observed": 174,
+        "unmapped": 22
+      },
+      "v2x_polyarchy": {
+        "observed": 174,
+        "unmapped": 22
+      }
+    },
+    "availability_by_region": [
+      {
+        "eligible": 53,
+        "region": "Africa",
+        "scored": 51
+      },
+      {
+        "eligible": 35,
+        "region": "Americas",
+        "scored": 27
+      },
+      {
+        "eligible": 44,
+        "region": "Asia",
+        "scored": 33
+      },
+      {
+        "eligible": 49,
+        "region": "Europe",
+        "scored": 44
+      },
+      {
+        "eligible": 15,
+        "region": "Middle East",
+        "scored": 13
+      }
+    ],
+    "country_denominator": "Countries on the UCDP 2025 roster",
+    "eligible": 196,
+    "scored": 168,
+    "unavailable": 28,
+    "unresolved_2025_ucdp_location_records": 0
+  },
+  "environment": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "python": "3.12.13",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1",
+    "shap": "0.54.1"
+  },
+  "explanations": {
+    "absolute_tolerance": 1e-08,
+    "max_additivity_error": 1.609823385706477e-15,
+    "method": "Random Forest TreeSHAP",
+    "model_version": "cra-dss-rf-2027-v1",
+    "units": "class-1 probability"
+  },
+  "feature_year": 2025,
+  "files": {
+    "data-quality.json": "16b21775110b1473e7c6778e0fa64fc573dde63c35097ed4187e9654b3360bb2",
+    "features-2027.csv": "820ce467e1dc7ec84bb8d4145201729a7967ef0d61cc0f86143f24183ad2b314",
+    "forecast-2027.csv": "6d2af11b803197b29749c7d9917fc0c9485da170e1c52813761e1f227737fb2e",
+    "historical-validation.json": "711533102be3b98303b8092ef80412e5952eb30ed36aa403c9a150e4f021db53",
+    "random-forest-2027.joblib": "fdd3b56d1e6b76217d548eef9f3960e2dbcd2bf58fee97e0f62bfa1e6df2b061",
+    "shap-global-2027.csv": "ee2c78bd7cbc8093c9bbac6769f0efc090b549d9d1fa4fc6247835ab86f30262",
+    "shap-local-2027.csv": "49a737db693cf760a5b94097102e272eee11f3424ebe0196350fcfd1cb727469"
+  },
+  "forecast_created_at_utc": "2026-12-08T21:49:18+00:00",
+  "indicator_year": 2024,
+  "model": {
+    "feature_order": [
+      "lag_activity",
+      "log_gdp_per_capita",
+      "log_population",
+      "v2x_polyarchy",
+      "v2x_jucon"
+    ],
+    "file": "random-forest-2027.joblib",
+    "name": "Random Forest",
+    "positive_class": 1,
+    "preprocessing": {
+      "GDP per capita": "natural log of constant 2015 US dollars",
+      "missing policy": "complete cases only",
+      "other predictors": "unscaled exact-year UCDP and V-Dem indicators",
+      "population": "natural log of total population"
+    },
+    "settings": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 5,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 20,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 300,
+      "n_jobs": 1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "sha256": "fdd3b56d1e6b76217d548eef9f3960e2dbcd2bf58fee97e0f62bfa1e6df2b061",
+    "version": "cra-dss-rf-2027-v1"
+  },
+  "origin_year": 2026,
+  "provisional": true,
+  "schema_version": 1,
+  "scope": "experimental prospective country-year probabilities",
+  "sources": {
+    "ucdp_acd": {
+      "archive": "ucdp-prio-acd-261-csv.zip",
+      "archive_sha256": "5f951743222964674a446e32a5a871077b29bd13349588d85fc59953d89c878a",
+      "available_by": "2026-06-09",
+      "citation": "https://ucdp.uu.se/downloads/",
+      "csv_member": "UcdpPrioConflict_v26_1.csv",
+      "csv_sha256": "2aea044f1bcae7b050bb6c79fb796743e787edeed3b90e74e146cfc4e5b05447",
+      "file": "ucdp-prio-acd-261-csv.zip",
+      "first_observed_year": 1946,
+      "http_date": "Tue, 08 Dec 2026 21:41:35 GMT",
+      "http_last_modified": "Mon, 08 Jun 2026 20:19:01 GMT",
+      "last_observed_year": 2025,
+      "license": "CC BY 4.0",
+      "retrieved_at_utc": "2026-12-08T21:41:36+00:00",
+      "rows": 2816,
+      "sha256": "5f951743222964674a446e32a5a871077b29bd13349588d85fc59953d89c878a",
+      "url": "https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-261-csv.zip",
+      "version": "26.1"
+    },
+    "ucdp_roster": {
+      "archive": "organizedviolencecy-261-csv.zip",
+      "archive_sha256": "66910888f5653af42776d2debc1d72fe527559e7f7fc82e69b7c8771467f2d34",
+      "available_by": "2026-06-09",
+      "citation": "https://ucdp.uu.se/downloads/",
+      "csv_member": "OrganizedViolenceCYDataSet26_1.csv",
+      "csv_sha256": "6948afa53af83fe06339c8392866ff57797741aaeda66bec7ba875e146615982",
+      "file": "organizedviolencecy-261-csv.zip",
+      "first_observed_year": 1989,
+      "http_date": "Tue, 08 Dec 2026 21:41:36 GMT",
+      "http_last_modified": "Mon, 08 Jun 2026 20:31:08 GMT",
+      "last_observed_year": 2025,
+      "license": "CC BY 4.0",
+      "retrieved_at_utc": "2026-12-08T21:41:37+00:00",
+      "rows": 7132,
+      "sha256": "66910888f5653af42776d2debc1d72fe527559e7f7fc82e69b7c8771467f2d34",
+      "url": "https://ucdp.uu.se/downloads/organizedviolencecy/organizedviolencecy-261-csv.zip",
+      "version": "26.1"
+    },
+    "vdem": {
+      "available_by": "2026-03-16",
+      "citation": "https://v-dem.net/data/the-v-dem-dataset/",
+      "coding_unit_rows": 179,
+      "file": "V-Dem-CY-Core-v16_csv.zip",
+      "http_date": "Tue, 08 Dec 2026 21:44:31 GMT",
+      "http_last_modified": "Mon, 16 Mar 2026 14:06:39 GMT",
+      "license": "CC BY-SA 4.0",
+      "observation_year": 2024,
+      "retrieved_at_utc": "2026-12-08T21:44:33+00:00",
+      "sha256": "9055455c4adacd1ad9e78f1a7f3ac0768bdf26992e7651c0602a43ca7bdd4506",
+      "url": "https://www.v-dem.net/media/datasets/V-Dem-CY-Core-v16_csv.zip",
+      "version": "16 Core"
+    },
+    "wdi_economies": {
+      "available_by": "2026-12-04",
+      "citation": "https://data.worldbank.org/summary-terms-of-use",
+      "file": "wdi-economies.json",
+      "http_date": "Tue, 08 Dec 2026 21:44:31 GMT",
+      "http_last_modified": "Tue, 08 Dec 2026 11:12:02 GMT",
+      "license": "CC BY 4.0 with World Bank dataset terms",
+      "retrieved_at_utc": "2026-12-08T21:44:31+00:00",
+      "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+      "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "version": "WDI economy metadata verified in the frozen Phase 2 run"
+    },
+    "wdi_gdp": {
+      "available_by": "2026-11-11",
+      "citation": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD",
+      "economy_rows": 217,
+      "file": "wdi-gdp-2024.json",
+      "http_date": "Tue, 08 Dec 2026 21:41:37 GMT",
+      "http_last_modified": "Tue, 08 Dec 2026 21:37:09 GMT",
+      "license": "CC BY 4.0 with World Bank dataset terms",
+      "missing_provider_values": 18,
+      "observation_year": 2024,
+      "retrieved_at_utc": "2026-12-08T21:41:38+00:00",
+      "sha256": "6a3c4a884efcd2328818036a7f278835228526e0d0e773047c79ca30fe499135",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?source=2&date=2024&format=json&per_page=400",
+      "version": "WDI source 2, 2026-11-11"
+    },
+    "wdi_population": {
+      "available_by": "2026-11-11",
+      "citation": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "economy_rows": 217,
+      "file": "wdi-population-2024.json",
+      "http_date": "Tue, 08 Dec 2026 21:41:38 GMT",
+      "http_last_modified": "Tue, 08 Dec 2026 21:37:09 GMT",
+      "license": "CC BY 4.0 with World Bank dataset terms",
+      "missing_provider_values": 0,
+      "observation_year": 2024,
+      "retrieved_at_utc": "2026-12-08T21:41:38+00:00",
+      "sha256": "f70bf8811b4292b5c416f1495578a3f2702df96f731efc2174f3b9ed755c161a",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?source=2&date=2024&format=json&per_page=400",
+      "version": "WDI source 2, 2026-11-11"
+    }
+  },
+  "status": "completed",
+  "target_year": 2027,
+  "training": {
+    "crosswalk_sha256": "5e0c3f17bc8b5e300910f6e0b31314797e985faa67dcdb032d6079f4cfa10dbc",
+    "historical_validation": {
+      "average_precision": 0.8719673647864744,
+      "brier_score": 0.059707364427498105,
+      "max_probability_difference_from_phase3": 0.0,
+      "scope": "replay of previously examined fixed-vintage historical validation",
+      "train": {
+        "negatives": 2845,
+        "positives": 573,
+        "prevalence": 0.1676418958455237,
+        "rows": 3418
+      },
+      "train_target_years": [
+        1992,
+        2012
+      ],
+      "validation": {
+        "negatives": 686,
+        "positives": 168,
+        "prevalence": 0.19672131147540983,
+        "rows": 854
+      },
+      "validation_target_years": [
+        2014,
+        2018
+      ]
+    },
+    "matched_cohort_sha256": "84ecef78135bf436d55a98a30bcd850fc8f7e502ccc2b6d6d6f9d7e744b96ff1",
+    "phase2_panel_sha256": "7a0e32a317002ca8133f0426d72b941208dfc0767df6ed17a202e7812bc8e6db"
+  },
+  "uncertainty": {
+    "method": "country-cluster refit bootstrap of the frozen training cohort",
+    "percentiles": [
+      5,
+      95
+    ],
+    "replicates": 200,
+    "seed": 1706,
+    "training_clusters": 170
+  }
+}

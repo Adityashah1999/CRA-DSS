@@ -1,0 +1,26 @@
+{
+  "average_precision": 0.8719673647864744,
+  "brier_score": 0.059707364427498105,
+  "max_probability_difference_from_phase3": 0.0,
+  "scope": "replay of previously examined fixed-vintage historical validation",
+  "train": {
+    "negatives": 2845,
+    "positives": 573,
+    "prevalence": 0.1676418958455237,
+    "rows": 3418
+  },
+  "train_target_years": [
+    1992,
+    2012
+  ],
+  "validation": {
+    "negatives": 686,
+    "positives": 168,
+    "prevalence": 0.19672131147540983,
+    "rows": 854
+  },
+  "validation_target_years": [
+    2014,
+    2018
+  ]
+}

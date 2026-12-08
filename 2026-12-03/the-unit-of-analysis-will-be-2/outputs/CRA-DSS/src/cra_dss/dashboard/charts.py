@@ -21,17 +21,20 @@ def _style(chart):
     ).configure_legend(labelColor=INK, titleColor=INK, orient="bottom")
 
 
-def map_chart(yearly: pd.DataFrame, selected_id: int) -> tuple[alt.LayerChart, int]:
+def map_chart(yearly: pd.DataFrame, selected_id: int, *,
+              prospective: bool = False) -> tuple[alt.LayerChart, int]:
     """Colour Natural Earth features by the available Random Forest probability."""
     geography = json.loads(Path(__file__).with_name("world-map.json").read_bytes())
     mapped_rows = yearly.dropna(subset=["wb_code"]).drop_duplicates("wb_code", keep=False)
     by_code = mapped_rows.set_index("wb_code").to_dict("index")
+    bands = ("Low", "Moderate", "High", "Unavailable") if prospective else RISK_BANDS
+    band_labels = dict(zip(RISK_BANDS, bands, strict=True))
     polygons, points = [], []
     scored = 0
     for feature in geography["features"]:
         row = by_code.get(feature["id"], {})
         probability = row.get(RF)
-        band = risk_band(probability)
+        band = band_labels[risk_band(probability)]
         props = {
             "country": row.get("country_name", feature["properties"]["name"]),
             "band": band,
@@ -45,7 +48,7 @@ def map_chart(yearly: pd.DataFrame, selected_id: int) -> tuple[alt.LayerChart, i
         else:
             polygons.append({**feature, "properties": props})
 
-    scale = alt.Scale(domain=list(RISK_BANDS), range=list(RISK_COLORS))
+    scale = alt.Scale(domain=list(bands), range=list(RISK_COLORS))
     polygon_layer = alt.Chart().mark_geoshape().encode(
         color=alt.Color("properties.band:N", scale=scale, legend=None),
         stroke=alt.condition("datum.properties.selected", alt.value(INK), alt.value("#FFFFFF")),
@@ -67,8 +70,9 @@ def map_chart(yearly: pd.DataFrame, selected_id: int) -> tuple[alt.LayerChart, i
             alt.Tooltip("band:N", title="Risk band"),
         ],
     )
+    scope = "provisional 2027" if prospective else "retrospective"
     chart = (polygon_layer + point_layer).project(type="equalEarth").properties(
-        height=315, description="World map of retrospective Random Forest probability categories",
+        height=315, description=f"World map of {scope} Random Forest probability categories",
     )
     # Altair copies chart data during composition. Attach the geometry after styling the map.
     chart = _style(chart)

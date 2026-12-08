@@ -9,6 +9,9 @@ on:
       - '2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/deploy/**'
       - '2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/src/cra_dss/dashboard/**'
       - '2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/tests/test_deployment.py'
+      - '2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/tests/test_phase6_dashboard.py'
+      - '2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/src/cra_dss/prospective/**'
+      - '2026-12-03/the-unit-of-analysis-will-be-2/outputs/CRA-DSS/docs/phase6-reference/**'
 
 permissions:
   contents: read
@@ -34,7 +37,8 @@ jobs:
           "$runtime" -m pip install --only-binary=:all: -r "$CRA_DSS_PROJECT/deploy/requirements.txt"
           "$runtime" -m pip check
           PYTHONPATH="$CRA_DSS_PROJECT/src" "$runtime" -m unittest discover -v -s "$CRA_DSS_PROJECT/tests" -p test_deployment.py
-          "$runtime" -m streamlit run "$CRA_DSS_PROJECT/deploy/streamlit_app.py" \
+          PYTHONPATH="$CRA_DSS_PROJECT/src" "$runtime" -m unittest discover -v -s "$CRA_DSS_PROJECT/tests" -p test_phase6_dashboard.py
+          "$runtime" -m streamlit run "$CRA_DSS_PROJECT/deploy/prospective_app.py" \
             --server.headless true --server.address 127.0.0.1 > "$RUNNER_TEMP/streamlit.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT

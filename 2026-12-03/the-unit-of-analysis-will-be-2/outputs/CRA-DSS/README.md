@@ -2,6 +2,8 @@
 
 Conflict Risk Assessment and Decision Support System is an MSc Data Science research prototype. The initial objective is to estimate the probability of state-based armed conflict in the next calendar year for each eligible country-year.
 
+The Phase 6 branch adds a separate provisional 2027 experiment with a dated forecast bundle. [Phase 6 methods, results and dashboard launch instructions](docs/phase6.md)
+
 Phase 1 constructs the pinned UCDP panel and fits the Logistic Regression baseline. Phase 2 adds World Bank and V-Dem indicators and a Random Forest comparison. Phase 3 compares XGBoost on the same matched observations and reports calibration and SHAP explanations. Phase 4 presents the verified retrospective results in Streamlit. Phase 5 verifies the release, quantifies paired validation uncertainty and audits historical media-tone feasibility.
 
 ## Research documents

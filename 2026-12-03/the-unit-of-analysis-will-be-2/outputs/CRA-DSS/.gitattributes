@@ -1,0 +1,5 @@
+# Keep the exact bytes that the forecast manifests verify on every OS.
+src/cra_dss/data/phase2_crosswalk.csv text eol=lf
+docs/phase6-reference/*.csv text eol=lf
+docs/phase6-reference/*.json text eol=lf
+docs/phase6-reference/*.joblib binary

@@ -67,7 +67,8 @@ def _single_page(path: Path) -> tuple[dict, list]:
     return header, records
 
 
-def _read_wdi(path: Path, code: str, economies: set[str], feature: str) -> tuple[pd.DataFrame, date]:
+def _read_wdi(path: Path, code: str, economies: set[str], feature: str, *,
+              years: range | tuple[int, ...] = range(1988, 2016)) -> tuple[pd.DataFrame, date]:
     header, records = _single_page(path)
     if str(header.get("sourceid")) != "2" or any(r["indicator"]["id"] != code for r in records):
         raise ValueError(f"{path.name} has an unexpected WDI source or indicator.")
@@ -76,7 +77,7 @@ def _read_wdi(path: Path, code: str, economies: set[str], feature: str) -> tuple
          if r["countryiso3code"] in economies],
         columns=["wb_code", "indicator_year", feature],
     )
-    if frame.empty or sorted(frame["indicator_year"].unique()) != list(range(1988, 2016)):
+    if frame.empty or sorted(frame["indicator_year"].unique()) != list(years):
         raise ValueError(f"{path.name} lacks the required observation-year coverage.")
     if frame.duplicated(["wb_code", "indicator_year"]).any():
         raise ValueError(f"{path.name} has duplicate economy-year keys.")

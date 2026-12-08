@@ -1,0 +1,56 @@
+{
+  "availability_by_predictor": {
+    "lag_activity": {
+      "observed": 196
+    },
+    "log_gdp_per_capita": {
+      "observed": 187,
+      "provider_value_missing": 7,
+      "unmapped": 2
+    },
+    "log_population": {
+      "observed": 194,
+      "unmapped": 2
+    },
+    "v2x_jucon": {
+      "observed": 174,
+      "unmapped": 22
+    },
+    "v2x_polyarchy": {
+      "observed": 174,
+      "unmapped": 22
+    }
+  },
+  "availability_by_region": [
+    {
+      "eligible": 53,
+      "region": "Africa",
+      "scored": 51
+    },
+    {
+      "eligible": 35,
+      "region": "Americas",
+      "scored": 27
+    },
+    {
+      "eligible": 44,
+      "region": "Asia",
+      "scored": 33
+    },
+    {
+      "eligible": 49,
+      "region": "Europe",
+      "scored": 44
+    },
+    {
+      "eligible": 15,
+      "region": "Middle East",
+      "scored": 13
+    }
+  ],
+  "country_denominator": "Countries on the UCDP 2025 roster",
+  "eligible": 196,
+  "scored": 168,
+  "unavailable": 28,
+  "unresolved_2025_ucdp_location_records": 0
+}

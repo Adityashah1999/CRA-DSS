@@ -1,0 +1,5 @@
+# Training and explanation dependencies for the provisional 2027 experiment.
+-r deploy/requirements.txt
+scikit-learn==1.7.2
+joblib==1.6.0
+shap==0.54.1

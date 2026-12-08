@@ -18,11 +18,14 @@ from cra_dss.dashboard.charts import (
 from cra_dss.dashboard.review import show_review
 
 
-def _sidebar(reference: Reference, run: ValidationRun | None, *, deployed: bool) -> tuple[int | None, int | None]:
+def _sidebar(reference: Reference, run: ValidationRun | None, *, deployed: bool,
+             prospective: bool = False) -> tuple[int | None, int | None]:
     with st.sidebar:
         st.header("CRA-DSS")
         st.caption("Conflict Risk Assessment and Decision Support System")
         st.divider()
+        if prospective:
+            st.markdown("#### Historical validation")
         country_id = target_year = None
         if run is not None:
             labels = run.rows.groupby("country_id")["country_name"].last().sort_values(key=lambda x: x.str.casefold())
@@ -225,13 +228,17 @@ def _local_run(reference: Reference) -> ValidationRun | None:
     return None
 
 
-def main(*, deployment_bundle: Path | None = None) -> None:
+def main(*, deployment_bundle: Path | None = None, forecast_directory: Path | None = None) -> None:
     st.set_page_config(page_title="CRA-DSS · Retrospective conflict risk", layout="wide", initial_sidebar_state="expanded")
     deployed = deployment_bundle is not None
     scope = "Fixed-vintage retrospective research demonstration" if deployed else "Fixed-vintage retrospective analysis"
+    if forecast_directory is not None:
+        scope = "Experimental research demonstration"
     st.badge(scope, color="blue")
     st.title("Country-year conflict risk assessment")
     availability = "No live forecasting" if deployed else "Real-time performance unverified"
+    if forecast_directory is not None:
+        availability = "Separate provisional 2027 experiment"
     st.caption(f"Next-year state-based armed conflict occurrence · Validation targets 2014–2018 · {availability}")
     try:
         reference = load_reference()
@@ -246,8 +253,15 @@ def main(*, deployment_bundle: Path | None = None) -> None:
         except (BadZipFile, OSError, KeyError, TypeError, ValueError):
             run = None
 
-    country_id, target_year = _sidebar(reference, run, deployed=deployed)
-    overview, models, explanations, review = st.tabs(["Country overview", "Model validation", "XGBoost SHAP", "Human review"])
+    country_id, target_year = _sidebar(
+        reference, run, deployed=deployed, prospective=forecast_directory is not None,
+    )
+    labels = ["Country overview", "Model validation", "XGBoost SHAP", "Human review"]
+    if forecast_directory is not None:
+        from cra_dss.dashboard.prospective import TAB_NAME, show_prospective
+
+        labels.append(TAB_NAME)
+    overview, models, explanations, review, *forecast = st.tabs(labels)
     with overview:
         _show_country(reference, run, country_id, target_year, deployed=deployed)
     with models:
@@ -256,6 +270,9 @@ def main(*, deployment_bundle: Path | None = None) -> None:
         _show_shap(reference, run, country_id, target_year)
     with review:
         show_review(country_id, target_year)
+    if forecast:
+        with forecast[0]:
+            show_prospective(forecast_directory, run)
 
 
 if __name__ == "__main__":

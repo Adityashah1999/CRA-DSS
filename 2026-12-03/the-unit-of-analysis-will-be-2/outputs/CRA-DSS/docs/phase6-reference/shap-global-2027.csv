@@ -1,0 +1,6 @@
+feature,model_version,mean_abs_shap
+lag_activity,cra-dss-rf-2027-v1,0.17325090327655038
+log_gdp_per_capita,cra-dss-rf-2027-v1,0.021052181501650134
+log_population,cra-dss-rf-2027-v1,0.054824955280233789
+v2x_polyarchy,cra-dss-rf-2027-v1,0.016293241559872027
+v2x_jucon,cra-dss-rf-2027-v1,0.0095315394813190839

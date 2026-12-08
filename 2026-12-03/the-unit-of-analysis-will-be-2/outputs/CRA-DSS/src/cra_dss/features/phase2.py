@@ -69,13 +69,9 @@ def _join_codes(panel: pd.DataFrame, crosswalk: pd.DataFrame, roster: pd.DataFra
     return panel
 
 
-def build_feature_panel(rows: pd.DataFrame, roster: pd.DataFrame, inputs: IndicatorInputs,
-                        crosswalk: pd.DataFrame) -> pd.DataFrame:
-    require_pretest_rows(rows)
-    if not rows[[FEATURE, TARGET]].isin([0, 1]).all().all():
-        raise ValueError("The Phase 2 denominator must have observed Phase 1 outcomes and lags.")
-    panel = rows.copy()
-    panel["indicator_year"] = panel["origin_year"] + EXTERNAL_YEAR_OFFSET
+def join_indicators(panel: pd.DataFrame, roster: pd.DataFrame, inputs: IndicatorInputs,
+                    crosswalk: pd.DataFrame) -> pd.DataFrame:
+    """Join the exact indicator year and assign the original availability reasons."""
     panel = _join_codes(panel, crosswalk, roster)
     panel = panel.merge(inputs.wdi, on=["wb_code", "indicator_year"], how="left",
                         validate="many_to_one")
@@ -89,6 +85,16 @@ def build_feature_panel(rows: pd.DataFrame, roster: pd.DataFrame, inputs: Indica
             [~panel["indicator_year_in_roster"], ~mapped, ~provider_row, panel[feature].isna()],
             REASONS, default="observed",
         )
+    return panel
+
+
+def build_feature_panel(rows: pd.DataFrame, roster: pd.DataFrame, inputs: IndicatorInputs,
+                        crosswalk: pd.DataFrame) -> pd.DataFrame:
+    require_pretest_rows(rows)
+    if not rows[[FEATURE, TARGET]].isin([0, 1]).all().all():
+        raise ValueError("The Phase 2 denominator must have observed Phase 1 outcomes and lags.")
+    panel = rows.assign(indicator_year=rows["origin_year"] + EXTERNAL_YEAR_OFFSET)
+    panel = join_indicators(panel, roster, inputs, crosswalk)
     for feature in WB_FEATURES:
         archive_status = []
         for origin, code in panel[["origin_year", "wb_code"]].itertuples(index=False, name=None):

@@ -2,6 +2,16 @@
 
 Record research design and implementation changes that could affect the dissertation. For each entry, include the decision, rationale, affected dissertation section and any prior outputs that need to be regenerated.
 
+## Phase 6 · 2026-12-08
+
+| Decision | Rationale and dissertation impact |
+| --- | --- |
+| Added a provisional 2027 experiment using the 2025 roster and conflict flag, 2024 socioeconomic and governance measures, and an explicit 8 December 2026 cutoff. | Methods and Results can report the fixed source vintages and 168 scored out of 196 eligible countries. |
+| Refit the frozen Random Forest settings and checked the archived validation probabilities before running inference. | Historical metrics remain the dissertation evidence for chronological validation. The prospective forecast has its own manifest, country-bootstrap ranges and Random Forest TreeSHAP. |
+| Added a prospective entrypoint with a fifth tab for the 2027 experiment. | The demonstration can show missing cases and model attribution in the new tab, alongside the four historical views. |
+
+[Phase 6 documentation and reproduction instructions](docs/phase6.md)
+
 ## Dashboard responsiveness · 2026-12-05
 
 | Decision | Rationale and dissertation impact |
